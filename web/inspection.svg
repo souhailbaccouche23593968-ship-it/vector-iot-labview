@@ -1,0 +1,15 @@
+<svg viewBox="0 0 440 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vue de dessus du véhicule avec points de contrôle">
+<defs><linearGradient id="bodyPaint"><stop stop-color="#384b60"/><stop offset=".09" stop-color="#c9d6e0"/><stop offset=".25" stop-color="#6b8499"/><stop offset=".5" stop-color="#8c9daf"/><stop offset=".74" stop-color="#768da2"/><stop offset=".91" stop-color="#e2ecf2"/><stop offset="1" stop-color="#35485d"/></linearGradient>
+<radialGradient id="mist"><stop stop-color="#5480a3" stop-opacity=".25"/><stop offset="1" stop-color="#122332" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="220" cy="176" rx="200" ry="175" fill="url(#mist)"/>
+<g fill="none" stroke="#2a394b" stroke-dasharray="4 7"><circle cx="220" cy="176" r="138"/><circle cx="220" cy="176" r="165"/><path d="M0 176h440M220 0v352"/></g>
+<g fill="#080f1a"><rect x="141" y="67" width="26" height="61" rx="7"/><rect x="273" y="67" width="26" height="61" rx="7"/><rect x="141" y="226" width="26" height="61" rx="7"/><rect x="273" y="226" width="26" height="61" rx="7"/></g>
+<path d="M220 16Q157 16 152 47L148 98 153 176 148 260 152 307Q154 335 220 336Q286 335 288 307L292 260 287 176 292 98 288 47Q283 16 220 16" fill="url(#bodyPaint)" stroke="#9badc2"/>
+<path d="M160 108Q220 78 280 108L266 158Q220 140 174 158ZM175 246Q220 259 265 246L279 283Q220 303 161 283Z" fill="#132435" stroke="#384c60" stroke-width="3"/>
+<path d="M157 128L172 168V235L156 268ZM283 128L268 168V235L284 268Z" fill="#101f2e"/>
+<path d="M159 123l-19 9v8l20-5M281 123l19 9v8l-20-5" fill="#879bad"/>
+<rect x="180" y="160" width="80" height="75" rx="15" fill="#1b2a3c" stroke="#acbbc8" stroke-width="2"/>
+<path d="M160 57l5-17 33-13M280 57l-5-17-33-13" fill="none" stroke="#effbff" stroke-width="6"/>
+<path d="M159 300l6 14 36 8M281 300l-6 14-36 8" fill="none" stroke="#fd5165" stroke-width="6"/>
+<g id="sensorPins"></g>
+</svg>

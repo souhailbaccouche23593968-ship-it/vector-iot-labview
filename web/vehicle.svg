@@ -1,0 +1,47 @@
+<svg viewBox="0 0 280 155" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="lanes" x2="0" y2="1"><stop stop-color="#80a7c3" stop-opacity="0"/><stop offset=".55" stop-color="#6c8599" stop-opacity=".65"/><stop offset="1" stop-color="#60849e" stop-opacity="0"/></linearGradient>
+ <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".13" stop-color="#99adbf"/><stop offset=".38" stop-color="#dae4f1"/><stop offset=".49" stop-color="#eff7fc"/><stop offset=".55" stop-color="#8698af"/><stop offset=".68" stop-color="#35495c"/><stop offset=".78" stop-color="#778ba0"/><stop offset=".94" stop-color="#303d4d"/><stop offset="1" stop-color="#1a2232"/></linearGradient>
+ <linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#0e161f"/><stop offset=".65" stop-color="#304359"/><stop offset="1" stop-color="#080f19"/></linearGradient>
+ <linearGradient id="face"><stop stop-color="#283746"/><stop offset=".2" stop-color="#afbbc8"/><stop offset=".48" stop-color="#758798"/><stop offset=".82" stop-color="#c3cfdd"/><stop offset="1" stop-color="#2e4053"/></linearGradient>
+ <radialGradient id="asphalt"><stop stop-color="#6b90b2" stop-opacity=".28"/><stop offset="1" stop-color="#557caa" stop-opacity="0"/></radialGradient>
+ <radialGradient id="reflect"><stop stop-color="#ff353f" stop-opacity=".53"/><stop offset="1" stop-color="#e31838" stop-opacity="0"/></radialGradient>
+ <filter id="glow" x="-40%" y="-130%" width="180%" height="360%"><feGaussianBlur stdDeviation="3.3"/></filter>
+ <g id="sideCar">
+ <path fill="#070a10" d="M55 92h24v29q-4 4-22 1z"/>
+ <path fill="#6a7d8f" d="M75 61l-13-7q-2-6-16-3l-1 6 25 8z"/>
+ <path fill="#c9d3df" d="M45 54q9-7 17 0l-2 2z"/>
+ </g>
+ <g id="sideLamp">
+ <path d="M56 77q19 3 61 4l-19 12-33-3z" fill="#110d15"/>
+ <path d="M60 81l47 3-13 5-27-3z" fill="#ff0921" filter="url(#glow)"/>
+ <path d="M60 81l46 3-13 5-26-3z" fill="#fd1424"/>
+ <path d="M61 81.5l39 2.8-9 2.5-22-2z" fill="#ffb1a4"/>
+ <path d="M62 95q4 6 37 8l-28 3z" fill="#263243"/>
+ <path d="M64 104l16 2" stroke="#fd423e" stroke-width="2"/>
+ <path d="M66 108l28 1 12 10-35-3z" fill="#0c141e"/>
+ <path d="M75 112l15 1 3 3-15-1z" stroke="#82929f" fill="#0a0d13"/>
+ </g>
+</defs>
+<ellipse cx="140" cy="94" rx="140" ry="67" fill="url(#asphalt)"/>
+<path d="M93 0L2 155h9L93 0m94 0 91 155h-9L187 0" fill="url(#lanes)"/>
+<ellipse cx="140" cy="123" rx="99" ry="12" fill="#05080d" filter="url(#glow)"/>
+<g id="reflection"><ellipse cx="75" cy="128" rx="43" ry="14" fill="url(#reflect)"/><ellipse cx="205" cy="128" rx="43" ry="14" fill="url(#reflect)"/></g>
+<use href="#sideCar"/><use href="#sideCar" transform="translate(280) scale(-1 1)"/>
+<path d="M55 94q-6-22 2-27l13-7 21-25q7-7 49-7t49 7l21 25 13 7q8 5 2 27l-6 18q-14 9-79 9t-79-9z" fill="url(#silver)"/>
+<path d="M77 61l18-26q45-8 90 0l18 26q-63 8-126 0" fill="url(#glass)" stroke="#424e60" stroke-width="1.5"/>
+<path d="M80 60l17-24 42-3-35 28z" fill="#55748a" opacity=".26"/>
+<path d="M124 34.5h32" stroke="#f95056" stroke-width="1.8" id="brakeLamp"/>
+<path d="M54 75Q140 83 226 75L221 99 190 107H90L59 98z" fill="url(#face)"/>
+<path d="M57 72q83 7 166 0l-3 4q-80 7-160 0" fill="#324052"/>
+<path d="M57 71q83 6 166 0" stroke="#f3f7fe" fill="none"/>
+<path d="M55 79q85 7 170 0l-7 9-78 2-78-2z" fill="#131722"/>
+<path d="M61 82q79 7 158 0" stroke="#ec2337" fill="none" stroke-width="1.8"/>
+<use href="#sideLamp"/><use href="#sideLamp" transform="translate(280) scale(-1 1)"/>
+<path d="M136 84l4 5 4-5" fill="none" stroke="#e1eaf4" stroke-width="1.6"/>
+<path d="M108 92h64l-9 13h-46z" fill="#27303c"/>
+<rect x="120" y="94" width="40" height="9" rx="1.5" fill="#131c25"/>
+<text x="140" y="101" font-size="7" fill="#e4ecf6" font-family="Arial" font-weight="bold" text-anchor="middle" letter-spacing="1">VECTOR</text>
+<path d="M87 111h106l-14 10h-78z" fill="#0b121b"/><path d="M104 115h72" stroke="#323c4a" stroke-width="2"/>
+<path id="lampL" d="M60 81l44 3-11 5-26-3z" fill="#ffb315"/><path id="lampR" d="M220 81l-44 3 11 5 26-3z" fill="#ffb315"/>
+</svg>

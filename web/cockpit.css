@@ -1,0 +1,100 @@
+.top{gap:clamp(14px,3vw,60px)}nav{gap:clamp(14px,1.65vw,25px)}
+[data-source=demo] .labOnly,[data-source=labview] .simOnly,[data-source=labview] :is(.pedals,.power,#fault),.waiting main>section,.waiting nav{display:none!important}
+.waiting #link i,.waiting .local,.noSignal #link i,.noSignal .local{color:var(--amber)}
+.noSignal #link .switch,.waiting #link .switch{background:var(--amber)}
+.noSignal .local b,.waiting .local b{background:var(--amber)}
+#track{stroke:#8399ef;stroke-width:7}
+#smallMap{background:#0d151f}
+#summary{padding-right:8px}
+.lvHint,#labStatus{background:#172c3c;border:1px solid #24425b;padding:12px;border-radius:10px;font-size:14px;color:#bddef2}
+#labStatus{margin-bottom:14px;border-color:#83532e;color:#ffca85;background:#32261c}
+#connect{color:var(--mint)}#count{padding:0 6px;border-radius:20px;font-size:12px;background:var(--amber);color:#191610}
+.seg{display:flex;gap:2px;background:#0c121c;border-radius:8px;padding:3px}
+.seg button,#expand{border:none;color:#a8bbce;background:none;padding:5px 11px;min-height:28px;border-radius:6px}
+.seg button svg{width:16px;height:16px}.seg button[aria-pressed=true]{color:white;background:#253347}
+#expand{color:var(--mint);padding-right:0}
+#compact{display:grid;grid-template-columns:1.54fr 1fr;gap:22px;margin-top:12px;height:clamp(160px,19vh,204px)}
+#bigMap,#smallMap{overflow:hidden;border-radius:11px;min-height:0;background:#122233;position:relative}
+#bigMap{margin:18px 0;aspect-ratio:760/366}
+#roadMap{display:block;width:100%;height:100%}
+#smallMap #roadMap{position:absolute;inset:0}
+#summary{display:flex;flex-direction:column;justify-content:center;gap:7px}
+#summary strong{font-size:18px}
+#summary span,#progressTitle{font-size:15px;color:#c7d6e4}
+#summary small,#tripNotes small{color:var(--muted)}
+#summary .bar{margin:2px 0;height:5px}
+.journey{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(334px,1fr);gap:var(--g)}
+#tripStats{margin-top:18px}
+#tripStats strong{font-size:clamp(16px,1.48vw,22px)}
+#routes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#routes button{display:grid;gap:0;text-align:left;justify-content:stretch}
+#routes small{font-size:13px;color:#bfc8d5;font-weight:400}
+#routes [aria-pressed=true]{opacity:1;background:#113632;color:var(--mint);border-color:#2da993}
+.tripControls .tempControl{margin:15px 0 6px}
+#tripNotes{margin:14px 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:#aab9ce}
+#tripNotes span,.profile{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+#tripNotes b{color:#eef4fb}
+#regulate,#clearTrip{width:100%}
+.inspect{grid-template-columns:minmax(0,1fr) minmax(416px,1.2fr)}
+#inspection{max-width:485px;margin:auto;color:var(--mint)}
+#inspection svg{width:100%;display:block}
+#sensorPins{font-size:16px;font-weight:600}
+#sensorPins .issue,.check.issue strong{color:var(--amber)}
+#checks{margin:12px 0}
+.check{display:grid;grid-template-columns:1fr 1fr 90px;gap:10px;align-items:center;border-top:1px solid var(--line);padding:7px 0;font-size:15px}
+.check>span{display:flex;align-items:center;gap:10px}
+.check b{background:var(--mint);width:7px;height:7px;border-radius:10px}
+.check.issue b{background:var(--amber)}
+.check strong{font-size:14px;font-weight:500;color:#b0bed0}
+.check button{padding:5px 8px;font-size:14px}
+.check.issue button{border-color:#8a653e;color:var(--amber);background:#30291e}
+.diagActions{display:flex;gap:8px;flex-wrap:wrap}
+.machine{margin-top:var(--g)}#steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+#steps b{flex:auto;text-align:center;color:#a6b5c9;border:1px solid var(--line);padding:10px;background:#151f2d;border-radius:7px;font:15px Consolas,monospace}
+#steps .active{color:var(--mint);background:#143c35;border-color:#377869}
+#replayFrame{padding:14px;color:#c4d6ed;line-height:1.8;border-radius:10px;background:#0b131f}
+#replayFrame b{font-size:21px;color:var(--mint)}
+#seek{margin:20px 0}
+#guide{max-height:91vh}
+#stats{margin:12px 0;padding:13px 0;gap:8px}
+#json{max-height:370px}
+@media(min-width:981px) and (max-height:800px){
+#compact{height:143px;margin-top:9px}#summary{gap:4px}
+#tripNotes{margin:8px 0}#tripNotes span{margin-bottom:3px}
+#routes{margin-top:9px}#routes button{padding-block:6px}
+.check{padding-block:5px}.machine{padding-block:12px}#inspection{max-width:416px}
+}
+@media(max-width:1160px){nav i{display:none}.top{gap:18px}nav{gap:17px}}
+@media(max-width:980px){nav{width:100%;gap:4vw}.top{gap:0}
+.journey,.inspect{grid-template-columns:1fr}#bigMap{max-height:365px}
+#routes{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:740px){
+#summary{gap:4px}#summary span{font-size:13px}
+#routes{grid-template-columns:1fr 1fr}
+#clock,.intro .local{display:none}nav{gap:5px;justify-content:space-between}
+.intro{flex-wrap:wrap}.intro .tools{gap:6px;flex-wrap:wrap}
+#connect{padding:6px 8px}.tools button{font-size:13px}
+#compact{height:150px;gap:10px}
+}
+@media(max-width:540px){
+nav button{font-size:13px}#summary strong{font-size:16px}
+#compact{display:flex;flex-direction:column;height:auto}
+#smallMap{aspect-ratio:760/366}
+#summary{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:14px}
+#summary .bar{width:100%;order:1}
+.intro h1{font-size:20px}.intro{gap:9px}.intro .tools{width:100%;justify-content:space-between}
+#reset i,.intro .local{display:inline-flex}.intro .local{padding-left:8px;font-size:12px}.intro>div{gap:8px;width:100%;justify-content:space-between}
+nav button{gap:3px}#count{padding:0 3px}
+#steps b{padding:7px;font-size:14px}.check{grid-template-columns:1fr .8fr 72px;gap:5px;font-size:14px}
+.check strong{font-size:13px}.check>span{gap:4px}.check button{padding:5px}
+#expand{font-size:13px;padding:0}.seg button{font-size:13px;padding:4px 7px}
+.history .tools{display:flex;gap:5px;flex-wrap:wrap}
+}
+@media(max-width:420px){
+nav{height:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.seg i{display:none}.intro .local{border-left:0;padding:0}.intro .local b{display:none}
+#summary small{display:none}
+#tripStats strong{font-size:15px}
+}
+@media(max-width:360px){.intro .local{display:none}.tools button i{display:none}.icon i{display:flex}}

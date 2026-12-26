@@ -1,0 +1,44 @@
+<section id="trip" hidden aria-label="Trajet">
+<div class="journey">
+<article class="panel atlas">
+<div class="panelHead"><h2><i data-i="map"></i><span id="routeTitle">Circuit mixte</span></h2><span class="badge">Carte fictive</span></div>
+<div id="bigMap"><!-- PLAN --></div>
+<div id="progressTitle"></div><div class="bar"><b id="routeBar"></b></div>
+<div class="metrics" id="tripStats"></div>
+</article>
+<article class="panel tripControls">
+<div class="panelHead"><h2>Parcours</h2><span id="routeMode" class="badge"></span></div>
+<div id="routes"></div>
+<p id="routeInfo" class="muted"></p>
+<div class="simOnly">
+<button id="autodrive" class="confirm">Activer la démo</button>
+<div class="tempControl"><label for="target">Régulateur de vitesse</label><output id="setpoint" for="target">90 km/h</output><input id="target" type="range" min="30" max="130" value="90" step="5"></div>
+<button id="regulate">Activer le régulateur</button></div>
+<div id="tripNotes"></div>
+<button id="clearTrip"><i data-i="reset"></i>Nouveau trajet</button>
+</article></div></section>
+<section id="diag" hidden aria-label="Diagnostic">
+<div class="journey inspect"><article class="panel">
+<div class="panelHead"><h2><i data-i="tool"></i>État du véhicule</h2><span class="badge" id="diagState"></span></div>
+<div id="inspection"><!-- DIAG --></div>
+<p id="diagHelp" class="muted"></p>
+</article>
+<article class="panel">
+<div class="panelHead"><h2>Contrôle des capteurs</h2><span class="badge" id="diagTotal"></span></div>
+<p class="muted" id="diagSource">Déclenchez une alerte avec Tester. Corrigez la cause avant d’acquitter un défaut moteur.</p>
+<div id="checks"></div>
+<div class="diagActions"><button id="repair">Corriger les capteurs</button><button id="diagAck" class="simOnly">Acquitter</button></div>
+</article></div>
+<article class="panel machine"><div class="panelHead"><h2>Machine à états</h2><span id="why"></span></div><div id="steps"></div></article>
+</section>
+<dialog id="connection"><form method="dialog"><div class="panelHead"><h2><i data-i="plug"></i>Liaison LabVIEW 2015</h2><button aria-label="Fermer" class="icon"><i data-i="close"></i></button></div>
+<div class="simOnly"><p>Vous consultez la démo autonome. Pour lire votre VI, ouvrez <b>Connecter_LabVIEW.exe</b> dans ce même dossier Windows.</p><p>Le lanceur ouvre le VI et une nouvelle page locale reliée à LabVIEW. Gardez sa console ouverte.</p></div>
+<p class="labOnly" id="nativeVersion"></p>
+<p><b>Dans LabVIEW</b> · Réglez le capteur à 85 °C, fermez la portière et attachez la ceinture. Cliquez sur DÉMARRER puis ACCÉLÉRER.</p>
+<p><b>Dans le navigateur connecté</b> · Vérifiez la vitesse et essayez une commande de capteur. Pour sortir, cliquez sur QUITTER dans le VI et fermez la console.</p>
+<button class="confirm">Compris</button></form></dialog>
+<dialog id="replay"><form method="dialog"><div class="panelHead"><h2>Relecture des mesures</h2><button class="icon" aria-label="Fermer"><i data-i="close"></i></button></div></form>
+<p class="muted">Copie des dernières trames reçues. La session continue en arrière-plan.</p>
+<div id="replayFrame"></div><input type="range" id="seek" min="0" max="1" value="0" aria-label="Position de lecture">
+<div class="panelHead"><button id="play">Lire</button><span id="elapsed"></span><select id="pace" aria-label="Vitesse de relecture"><option value="1">× 1</option><option value="2">× 2</option><option value="5">× 5</option></select></div>
+</dialog>

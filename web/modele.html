@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Vector IoT 60 · Supervision automobile</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath fill='%2336e6bc' d='M0 3h8l10 17L28 3h8L18 32zM12 3h12l-6 10z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-source="demo">
+<header class="mast"><div class="wrap top">
+<div class="brand"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path fill="currentColor" d="M0 3h8l10 17L28 3h8L18 32zM12 3h12l-6 10z"/></svg>VECTOR <b>IoT</b></div>
+<nav aria-label="Vues">
+<button data-page="home" aria-current="page"><i data-i="grid"></i>Conduite</button>
+<button data-page="trip"><i data-i="map"></i>Trajet</button>
+<button data-page="diag"><i data-i="tool"></i>Diagnostic <span id="count" hidden></span></button>
+<button data-page="data"><i data-i="pulse"></i>Télémétrie</button>
+<button data-page="log"><i data-i="list"></i>Journal</button>
+</nav>
+<div class="linkBox"><button id="link" aria-pressed="true" title="Interrompre ou rétablir la liaison virtuelle"><i data-i="wifi"></i><span id="linkLabel">Liaison simulée</span><b class="switch"></b></button></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1 id="title">Tableau de bord</h1><span class="local"><b></b><span id="sourceName">Simulation locale</span></span></div>
+<div class="tools"><time id="clock"></time><button id="connect"><i data-i="plug"></i><span id="connectTitle">LabVIEW</span></button><button class="icon" id="help" aria-label="Guide des commandes" title="Guide des commandes"><i data-i="help"></i></button><button id="reset"><i data-i="reset"></i><span id="resetText">Réinitialiser</span></button></div></div>
+<aside id="labStatus" hidden role="status"></aside>
+<aside id="stale" role="status" hidden><span id="staleMsg"></span><button id="restore">Reconnecter</button></aside>
+<section id="home" class="layout" aria-label="Vue d’ensemble">
+<article class="panel instruments">
+<div class="panelHead"><h2><i data-i="dial"></i>Instruments</h2><div class="stateWrap"><span id="description"></span><strong id="state" role="status">INIT</strong></div></div>
+<div class="dials">
+<div class="gauge" id="speedGauge" role="img"></div>
+<div class="road">
+<div class="signals">
+<button id="left" title="Clignotant gauche" aria-label="Clignotant gauche" aria-pressed="false"><i data-i="arrow"></i></button>
+<div class="gear"><b id="gear">N</b><span>Rapport</span></div>
+<button id="right" title="Clignotant droit" aria-label="Clignotant droit" aria-pressed="false"><i data-i="arrow"></i></button>
+</div>
+<div class="vehicle" aria-hidden="true">
+<!-- VEHICLE -->
+</div>
+<div id="health" role="status"></div>
+</div>
+<div class="gauge" id="rpmGauge" role="img"></div>
+</div>
+<div class="metrics">
+<div><span><i data-i="fuel"></i>Carburant</span><strong id="fuel"></strong><div class="bar"><b id="fuelBar"></b></div></div>
+<div><span><i data-i="temp"></i>Temp. moteur</span><strong id="temp"></strong><div class="bar"><b id="tempBar"></b></div></div>
+<div><span><i data-i="road"></i>Distance</span><strong id="distance"></strong></div>
+<div><span><i data-i="timer"></i>0–100 km/h</span><strong id="chrono"></strong></div>
+</div>
+</article>
+<article class="panel controls">
+<div class="panelHead"><h2><i data-i="sliders"></i>Commandes</h2><label class="demo simOnly"><input type="checkbox" id="demo" checked>Démo<b class="switch"></b></label><strong class="labOnly badge">VI 2015</strong></div>
+<fieldset id="drive"><legend class="sr">Conduite</legend>
+<p class="labOnly lvHint">Utilisez les boutons <b>Démarrer, Accélérer, Freiner et ACK</b> sur la face avant de LabVIEW. Réglez les capteurs ici.</p>
+<button id="power" class="power"><i data-i="power"></i><span id="powerLabel">Démarrer le moteur</span></button>
+<div class="pedals"><button id="accel" aria-pressed="false"><i data-i="fast"></i>Accélérer</button><button id="brake" aria-pressed="false"><i data-i="brake"></i>Freiner</button></div>
+<div class="subhead"><h3 id="inputTitle">Capteurs virtuels</h3><button id="advanced" title="Réglages supplémentaires" aria-label="Réglages supplémentaires"><i data-i="settings"></i></button></div>
+<div class="tempControl"><label for="sensor">Température moteur</label><output for="sensor" id="sensorVal">85 °C</output>
+<input aria-describedby="tempHint" id="sensor" type="range" min="0" max="140" value="85"><span class="sr" id="tempHint">Un défaut apparaît à 110 °C lorsque le moteur tourne.</span>
+</div>
+<div class="toggles">
+<label><i data-i="belt"></i>Ceinture attachée<input type="checkbox" id="seatbelt" checked><b class="switch"></b></label>
+<label><i data-i="door"></i>Portière fermée<input type="checkbox" id="doorClosed" checked><b class="switch"></b></label>
+<label><i data-i="abs"></i>ABS activé<input type="checkbox" id="abs" checked><b class="switch"></b></label>
+</div>
+<div id="fault" hidden><p id="faultText"></p><button id="ack">Acquitter le défaut</button></div>
+</fieldset>
+</article>
+<article class="panel trend">
+<div class="panelHead"><div class="seg"><button id="mini" aria-pressed="true"><i data-i="map"></i>Trajet</button><button id="curves" aria-pressed="false"><i data-i="pulse"></i>Courbes</button></div><button id="expand">Voir le trajet</button><div id="chartLegend" class="legend" hidden><button id="showSpeed" aria-pressed="true">Vitesse</button><button id="showRpm" aria-pressed="true">Régime</button><select id="range" aria-label="Durée du graphique"><option value="30">30 s</option><option value="60">1 min</option><option value="120">2 min</option></select></div></div>
+<div id="compact"><div id="smallMap"></div><div id="summary"></div></div>
+<div id="plot" hidden><svg id="chart" role="img" aria-label="Évolution de la vitesse et du régime"></svg><div id="hover" hidden></div></div>
+</article>
+<article class="panel events">
+<div class="panelHead"><h2><i data-i="list"></i>Événements récents</h2><button id="all">Tout voir</button></div>
+<ol id="brief"></ol></article>
+</section>
+<!-- V60 -->
+<section id="data" hidden aria-label="Télémétrie">
+<div class="dataGrid">
+<article class="panel"><div class="panelHead"><h2><i data-i="wifi"></i>Liaison virtuelle</h2><b class="badge" id="connected"></b></div>
+<p id="dataSource" class="muted">Mesures générées dans le navigateur. Le profil perturbé retarde les trames périodiques de 400 ms et en perd une sur quatre. Les commandes restent prioritaires.</p>
+<label class="profile simOnly">Profil réseau <select id="network"><option value="normal">Stable · 5 Hz</option><option value="eco">Économique · 1 Hz</option><option value="rough">Perturbée · 5 Hz</option></select></label>
+<dl id="stats"></dl>
+<h2>Machine à états</h2><div id="states"></div>
+</article>
+<article class="panel"><div class="panelHead"><h2><i data-i="code"></i>Dernière trame</h2><button id="copy">Copier le JSON</button></div>
+<pre id="json" tabindex="0"></pre></article></div>
+<article class="panel history"><div class="panelHead"><h2>Trames reçues</h2><div class="tools"><button id="review">Relecture</button> <button id="csv"><i data-i="download"></i>Exporter en CSV</button></div></div>
+<p class="muted">Les dix dernières trames sont affichées. L’export contient jusqu’à deux minutes de mesures reçues.</p>
+<div class="tableWrap" tabindex="0"><table><thead><tr><th>N°</th><th>Heure</th><th>État</th><th>km/h</th><th>tr/min</th><th>Rapport</th><th>°C moteur</th><th>°C liquide</th><th>Carburant</th><th>Distance</th></tr></thead><tbody id="rows"></tbody></table></div>
+</article></section>
+<section class="panel" id="log" hidden aria-label="Journal des événements">
+<div class="panelHead"><h2>Journal de la session</h2><select aria-label="Filtrer les événements" id="filter"><option value="all">Tout afficher</option><option value="warn">Alertes</option><option value="state">États</option><option value="link">Liaison</option><option value="cmd">Commandes</option></select></div>
+<p class="muted">Les 200 événements les plus récents sont conservés en mémoire pendant la session.</p>
+<ol id="journal"></ol></section>
+<footer>VECTOR IoT <span>·</span> Simulateur automobile <span>·</span> Données virtuelles</footer>
+</main>
+<dialog id="options"><form method="dialog"><div class="panelHead"><h2>Capteurs supplémentaires</h2><button aria-label="Fermer" class="icon"><i data-i="close"></i></button></div>
+<div class="tempControl simOnly"><label for="fuelSlider">Réservoir</label><output for="fuelSlider" id="fuelValue"></output><input type="range" id="fuelSlider" min="0" max="100"></div>
+<div class="toggles"><label>Contact du feu de frein<input type="checkbox" id="brakeSwitch" checked><b class="switch"></b></label></div><p class="muted simOnly">La réserve s’allume sous 12 %. À 0 %, le moteur passe en défaut.</p>
+<button class="confirm">Fermer les réglages</button><button class="simOnly" id="quit">Terminer la simulation</button></form></dialog>
+<dialog id="guide"><form method="dialog"><div class="panelHead"><h2>Prise en main</h2><button aria-label="Fermer" class="icon"><i data-i="close"></i></button></div>
+<p>Dans <b>Trajet</b>, la position avance selon la distance reçue sur un circuit fictif. Dans <b>Diagnostic</b>, testez puis corrigez les alertes. La <b>Télémétrie</b> permet de revoir et d’exporter les mesures.</p>
+<p class="labOnly">Le VI fournit les mesures. Utilisez la face avant pour les événements de conduite. Les changements de capteurs sont envoyés depuis cette page et relus dans le VI. Une interruption fige les mesures reçues.</p>
+<div class="simOnly"><p>La <b>démo</b> simule un trajet en boucle. Passez en manuel en désactivant la démo ou en utilisant une pédale. Un second clic sur la même pédale maintient la vitesse atteinte.</p>
+<p><b>Réinitialiser</b> efface la session et ramène le véhicule à l’arrêt. Attendez READY, puis démarrez le moteur et accélérez pour mesurer le 0–100 km/h.</p>
+<p><b>Défaut moteur</b> · Montez le capteur à 110 °C ou plus en conduite. Revenez à 85 °C, puis acquittez le défaut. La roue dentée donne accès au réservoir et au feu de frein.</p>
+<p><b>Liaison simulée</b> · Coupez-la pour figer les mesures reçues. Le véhicule virtuel poursuit son trajet. La reconnexion affiche les mesures actuelles.</p>
+<p class="muted">Cette démo est autonome. Pour recevoir les données du VI, lancez Connecter_LabVIEW.exe depuis le dossier de la V60.</p></div>
+<button class="confirm">Compris</button></form></dialog>
+<noscript>Activez JavaScript pour utiliser le simulateur local.</noscript>
+<script src="engine.js"></script><script src="app.js"></script>
+</body>
+</html>

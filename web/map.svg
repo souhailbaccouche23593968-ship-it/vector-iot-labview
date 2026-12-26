@@ -1,0 +1,25 @@
+<svg id="roadMap" viewBox="0 0 760 366" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Position sur une carte fictive calculée à partir de la distance">
+<defs>
+<pattern id="blocks" width="102" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path fill="#1b2939" d="M2 2h43v26H2zM50 2h49v26H50zM2 33h20v40H2zM27 33h42v40H27zM74 33h25v40H74z"/><path fill="none" stroke="#253548" stroke-width="3" d="M0 0h102v76H0zM0 30h102"/></pattern>
+<pattern id="suburb" width="69" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(21)"><path fill="#1c2938" stroke="#293747" stroke-width="2" d="M0 0h69v44H0zM24 0v44M0 19h69"/></pattern>
+<pattern id="park" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#152f30"/><circle cx="7" cy="5" r="3" fill="#1c3a37"/><circle cx="19" cy="18" r="5" fill="#173532"/></pattern>
+<radialGradient id="halo"><stop stop-color="#3be6bd" stop-opacity=".6"/><stop offset="1" stop-color="#3be6bd" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="#111c2a" d="M0 0h760v366H0z"/><path fill="url(#blocks)" d="M0 0h760v366H0z"/>
+<path fill="url(#suburb)" d="M356-5h410v380H289q70-44 121-200Z"/>
+<path fill="url(#park)" d="M0 0h235l-25 35-122 57-35 57-53-9zM760 117l-35-23-47 86-59 29-79 83-36 80h256zM204 182l96-43 27 61-98 43z"/>
+<g fill="none" stroke="#2a4c48" stroke-width="2"><path d="M525 365Q574 257 666 231T756 124M552 372Q619 264 672 261T768 155M595 370Q645 289 684 289T760 217M622 370Q652 320 696 320T760 267"/></g>
+<path d="M305-10C356 46 436 82 399 164S360 293 454 386" fill="none" stroke="#27526e" stroke-width="44"/>
+<path d="M305-10C356 46 436 82 399 164S360 293 454 386" fill="none" stroke="#163c58" stroke-width="37"/>
+<g fill="none" stroke="#3a4c60" stroke-width="7">
+<path d="M-8 284L281 157Q314 140 378 143L692 146Q735 145 764 118M56-5l114 253 1 126M-10 91L141 36l215 9 406 148M-5 332L566 271l117-33 76-84M327 370l-44-88L710-5M530-5l-85 237-39 134"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path id="track" stroke="#8399ef" stroke-width="7"/>
+<path id="passed" stroke="#3be6bd" stroke-width="7" pathLength="100"/>
+</g>
+<g font-family="Segoe UI,Arial" font-size="16" font-weight="600" fill="#a2b8cb" stroke="#13202d" paint-order="stroke" stroke-width="4" letter-spacing="2">
+<text x="38" y="42">PARC NORD</text><text x="170" y="168">CENTRE</text><text x="480" y="118">LES QUAIS</text><text x="591" y="335">COLLINES</text></g>
+<g id="startPin"><circle r="9" fill="#0d1724" stroke="white" stroke-width="3"/><circle r="4" fill="white"/></g>
+<g id="pin"><circle r="40" fill="url(#halo)"/><circle r="19" fill="#29d5b0" stroke="#cefff4" stroke-width="3"/><path fill="#071d20" d="M11 0-9-9-5 0-9 9Z"/></g>
+</svg>
