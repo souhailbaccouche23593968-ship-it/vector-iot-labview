@@ -1,0 +1,15 @@
+*.vi binary
+*.ctl binary
+*.exe binary
+*.mp4 binary
+*.jpg binary
+*.lvproj -text
+*.js -text
+*.html -text
+*.css -text
+*.svg -text
+*.cjs text eol=lf
+*.md text eol=lf
+*.json -text
+*.cs -text
+*.txt -text

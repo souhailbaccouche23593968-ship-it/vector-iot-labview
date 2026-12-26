@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Vector IoT 60 · Supervision automobile</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cpath fill='%2336e6bc' d='M0 3h8l10 17L28 3h8L18 32zM12 3h12l-6 10z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#090e16;--panel:#101823;--line:#24303e;--slate:#1a2533;--text:#f1f5fc;--muted:#9faec2;--mint:#3be6bd;--violet:#969fff;--red:#ff747e;--amber:#ffc165;--g:18px;--p:23px;font:16px/1.45 "Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);color-scheme:dark;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,ol,dl{margin:0}
+button,input,select,output{font:inherit;font-variant-numeric:tabular-nums}
+button,select{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--slate);color:var(--text);font-size:14px;font-weight:600;border:1px solid #314052;border-radius:9px;padding:9px 14px;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+button:enabled:hover,select:hover{background:#243445;border-color:#556578}
+button:enabled:active{transform:translateY(1px)}
+button:disabled{cursor:default;opacity:.49}
+:focus-visible,input:focus-visible+.switch{outline:3px solid #6faffe;outline-offset:3px}
+i{display:inline-flex;flex:none;align-items:center;justify-content:center}
+i svg{width:19px;height:19px;stroke-width:1.8}
+[hidden]{display:none!important}
+.sr,input[type=checkbox]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.wrap{width:min(1390px,93%);margin-inline:auto}
+.mast{background:#0d141e;border-bottom:1px solid var(--line)}
+.top,.brand,nav,.intro,.intro>div,.panelHead,h2,.legend,.linkBox,.signals,.stateWrap,.subhead,.demo,.toggles label,.metrics span,.local,.tempControl,#health,#link,.event,.event>span{display:flex;align-items:center}
+.top{height:72px;gap:clamp(20px,5.3vw,100px)}
+.brand{gap:10px;font:bold italic 22px/1 Arial,sans-serif;letter-spacing:1.7px}
+.brand svg{color:var(--mint)}
+.brand b{color:var(--mint);font:600 16px "Segoe UI",sans-serif;letter-spacing:.2px;margin-left:-4px}
+nav{height:100%;gap:clamp(8px,2.2vw,42px)}
+nav button,#link,.legend button,#all,#advanced{background:none;border:0;color:var(--muted);padding:0;border-radius:0}
+nav button{height:100%;position:relative;font-size:15px;font-weight:500;gap:9px}
+nav [aria-current]{color:var(--mint)}
+nav [aria-current]:after{content:"";position:absolute;bottom:0;background:var(--mint);height:3px;left:0;right:0;border-radius:3px 3px 0 0}
+nav button:enabled:hover,#link:enabled:hover,.legend button:enabled:hover,#all:enabled:hover,#advanced:enabled:hover{background:none;color:#fff}
+.linkBox{margin-left:auto}
+#link{gap:10px;color:#c5cfde;font-weight:500}
+#link i,.demo input:checked+.switch{color:var(--mint)}
+#link[aria-pressed=false] i{color:var(--amber)}
+.switch{display:inline-block;width:35px;height:20px;border-radius:12px;background:#344154;position:relative;flex:none;transition:background .15s}
+.switch:before{content:"";position:absolute;left:3px;top:3px;border-radius:50%;width:14px;height:14px;background:#d7deea;transition:transform .18s}
+input:checked+.switch,#link[aria-pressed=true] .switch{background:var(--mint)}
+input:checked+.switch:before,#link[aria-pressed=true] .switch:before{transform:translateX(15px);background:#0a211c}
+.intro,.panelHead,.subhead,.tempControl,.signals{justify-content:space-between}
+.intro{margin:23px 0;gap:12px}
+.intro>div{gap:16px}
+h1{font-size:clamp(24px,2vw,30px);line-height:1.2;letter-spacing:-.7px;font-weight:640}
+.local,.badge,#state,.demo{font-size:13px;font-weight:600}
+.local{gap:7px;color:var(--muted);font-weight:500;border-left:1px solid #394655;padding-left:16px}
+.local b{background:var(--mint);width:7px;height:7px;border-radius:50%;box-shadow:0 0 9px #3be6bd50}
+#clock{font:500 15px Consolas,monospace;color:var(--muted);letter-spacing:.4px;margin-right:4px}
+.intro .tools{gap:10px}
+.icon{padding:9px}
+.tools button,#copy,#csv{background:#111a26;border-color:#2b3849}
+.layout,.dataGrid{display:grid;grid-template-columns:minmax(0,2.17fr) minmax(336px,1fr);gap:var(--g)}
+.panel,dialog{min-width:0;padding:var(--p);border-radius:17px;border:1px solid var(--line);background:var(--panel);box-shadow:0 5px 20px #03081118}
+.panelHead{gap:10px;min-height:28px}
+h2{font-size:18px;font-weight:600;letter-spacing:-.3px;gap:10px}
+h2 i{color:#a7b8cb}
+h2 i svg{width:21px;height:21px}
+.stateWrap{gap:10px;font-size:14px;color:#b1c0cf}
+.badge,#state{background:#14322e;color:var(--mint);padding:4px 10px;border-radius:6px;font:600 13px Consolas,monospace;letter-spacing:.65px}
+#state[data-mode=FAULT],.alarm{color:var(--red)!important;background:#3a2029!important}
+#state[data-mode=READY],#state[data-mode=SPLASH],#state[data-mode=INIT],#state[data-mode=SHUTDOWN]{background:#232e40;color:#c3d2ea}
+.instruments{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 50% 48%,#1b293b66,transparent 58%),var(--panel)}
+.dials{display:grid;grid-template-columns:1fr .74fr 1fr;gap:0;align-items:center;padding:4px 0;flex:1}
+.gauge{width:100%;min-width:0;max-width:340px;margin:auto}
+.gauge svg{display:block;width:100%;overflow:visible}
+.gauge text{fill:#a9b9cb;font-size:13px;text-anchor:middle;font-weight:500}
+.gauge .figure{font:bold 51px Arial,sans-serif;fill:var(--text);letter-spacing:-1.8px}
+.gauge .unit{font-size:15px;fill:#bac6d4}
+.gauge .caption{font-size:15px;font-weight:600;fill:var(--text);letter-spacing:.15px}
+.gauge .needle{transition:transform .19s linear;transform-origin:140px 140px}
+.road{min-width:0;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:3px}
+.signals{width:95%;max-width:188px}
+.signals button{border:1px solid transparent;background:transparent;color:#63778f;padding:6px}
+.signals svg{width:25px;height:25px}
+#right i{transform:rotate(180deg)}
+.signals [aria-pressed=true]{color:var(--mint);background:#15352e}
+.gear{display:grid;justify-items:center;font-size:13px;color:var(--muted)}
+.gear b{font:600 30px/1.1 Arial;color:var(--text)}
+.vehicle{width:115%;pointer-events:none;position:relative}
+.vehicle>svg{display:block}
+#brakeLamp,#lampL,#lampR{opacity:0}
+.braking #brakeLamp{opacity:1;stroke:#ff3d47;filter:drop-shadow(0 0 4px red)}
+.braking #reflection{filter:brightness(2)}
+.blink{animation:blink 1s steps(1,end) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+#health{gap:6px;justify-content:center;font-size:14px;color:var(--mint);text-align:center;line-height:1.25;flex-wrap:wrap}
+#health span{display:inline-flex;gap:5px;align-items:center}
+#health .warn,#sensorVal.warn,.warn{color:var(--amber)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding-top:18px;border-top:1px solid var(--line)}
+.metrics>div{padding:0 clamp(10px,1.6vw,26px);border-left:1px solid #253243}
+.metrics>div:first-child{border:0;padding-left:0}
+.metrics>div:last-child{padding-right:0}
+.metrics span{font-size:14px;gap:8px;color:var(--muted)}
+.metrics strong{display:block;font-size:clamp(21px,1.7vw,27px);font-weight:620;line-height:1.4;margin-top:4px;letter-spacing:-.35px}
+.metrics small{font-weight:500;font-size:15px;color:#acb9c9;letter-spacing:0}
+.bar{height:4px;overflow:hidden;background:#2b3849;margin-top:6px;border-radius:4px}
+.bar b{display:block;height:100%;background:var(--mint);border-radius:inherit}
+#tempBar{background:var(--violet)}
+.demo,.toggles label{position:relative;gap:10px;cursor:pointer}
+.demo{font-size:14px;font-weight:500;color:#becbdb}
+.controls{display:flex;flex-direction:column}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+#drive{margin-top:17px;display:flex;flex-direction:column;gap:12px;flex:1}
+.power,.pedals button,.confirm,#ack{width:100%;min-height:44px;font-size:15px}
+.power{background:var(--mint);border-color:var(--mint);color:#09221d}
+.power:enabled:hover,.confirm:enabled:hover{background:#73fadc;color:#051f19}
+.power.on{background:#2c1d28;border-color:#62323e;color:#ff818a}
+.power.on:enabled:hover{background:#4b2431;border-color:var(--red)}
+.pedals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#accel i{color:var(--mint)}
+#accel[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#103d37}
+#brake[aria-pressed=true]{border-color:var(--amber);color:var(--amber);background:#382d21}
+.subhead{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+h3{font-size:15px;font-weight:600}
+#advanced{padding:4px}
+.tempControl{flex-wrap:wrap;gap:5px;color:#ccd5e2;font-size:14px}
+output{color:var(--text);font-weight:600}
+input[type=range]{--level:60.71%;width:100%;margin:2px 0 0;height:20px;background:transparent;appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:linear-gradient(90deg,var(--mint) var(--level),#314052 var(--level));border-radius:5px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;background:#fff;border-radius:50%;margin-top:-5px;box-shadow:0 0 0 3px #40d6b32a}
+input[type=range]::-moz-range-track{height:5px;background:#314052;border-radius:5px}
+input[type=range]::-moz-range-progress{background:var(--mint);height:5px}
+.toggles{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:2px}
+.toggles label{min-height:35px;font-size:15px;color:#d2dbe7}
+.toggles i{color:var(--muted)}
+.toggles .switch{margin-left:auto}
+#fault,#stale{font-size:14px;color:#ffd79c;background:#31291f;border-radius:10px;padding:10px 14px}
+#ack{margin-top:9px;min-height:35px;font-size:14px}
+#stale{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+fieldset:disabled .toggles,fieldset:disabled .tempControl{opacity:.6}
+.trend,.events{padding-bottom:15px}
+.legend{gap:17px;flex-wrap:wrap}
+.legend button{font-weight:500;gap:7px;font-size:14px}
+.legend button:before{content:"";display:block;width:15px;height:3px;border-radius:5px;background:var(--mint)}
+.legend #showRpm:before{background:var(--violet)}
+.legend [aria-pressed=false]{opacity:.65;text-decoration:line-through}
+select{background:#17212e;font-weight:500;border-radius:7px;padding:5px 8px;line-height:1.15}
+#plot{position:relative;height:clamp(174px,20vh,226px);margin-top:10px}
+#chart{display:block;width:100%;height:100%}
+#chart text{font-size:12px;fill:#91a2b9}
+#hover{position:absolute;top:12px;pointer-events:none;background:#080f1af5;border:1px solid #3a495d;font-size:13px;padding:8px 12px;border-radius:8px;box-shadow:0 4px 10px #0005}
+#all{color:var(--mint);font-weight:500}
+.events{display:flex;flex-direction:column}
+ol{list-style:none;padding:0}
+#brief{display:grid;grid-template-rows:repeat(4,1fr);margin-top:11px;flex:1}
+.event{border-bottom:1px solid var(--line);gap:10px;min-height:42px;padding:8px 0;font-size:14px;color:#dce4ef}
+.event:last-child{border:0}
+.event>i{border-radius:50%;background:#1c2d43;color:#89b6ff;padding:6px}
+.event>i svg{width:16px;height:16px}
+.event[data-type=state] i,.event[data-type=link] i{background:#14352f;color:var(--mint)}
+.event[data-type=warn] i{background:#392e22;color:var(--amber)}
+.event time{margin-left:auto;color:var(--muted);font:13px Consolas,monospace}
+footer{text-align:center;font-size:13px;color:#8c9ab1;padding:17px 0}
+footer span{padding:0 5px}
+.dataGrid{grid-template-columns:1fr 1.1fr}
+.history{margin-top:var(--g)}
+.muted{color:var(--muted);font-size:15px;margin:12px 0}
+#stats{display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:15px;margin:20px 0;padding:18px 0;border-block:1px solid var(--line)}
+dt{color:#b9c8da}
+dd{margin:0;text-align:right;overflow-wrap:anywhere}
+#states{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#states b{color:#a0afc4;padding:6px 10px;background:#1c2735;border-radius:6px;font:14px Consolas,monospace}
+#states .current{background:#133b33;color:var(--mint)}
+pre{overflow:auto;max-height:320px;background:#090f18;border:1px solid var(--line);border-radius:10px;color:#96e8d4;padding:16px;margin-bottom:0;font:14px/1.55 Consolas,monospace}
+.tableWrap{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:9px;text-align:right;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--muted)}
+#journal .event{padding-block:12px}
+dialog{color:var(--text);border-color:#394659;width:min(92%,480px);box-shadow:0 25px 95px #0009}
+dialog::backdrop{background:#01060dc4;backdrop-filter:blur(5px)}
+dialog p,dialog .tempControl{margin:18px 0;font-size:15px;color:#cbd6e5}
+dialog b{color:white}
+.confirm{background:var(--mint);color:#071d18}
+@media(min-width:1000px) and (max-height:850px){
+:root{--p:18px;--g:14px}.top{height:60px}.intro{margin-block:14px}
+#drive{margin-top:12px;gap:8px}.power,.pedals button{min-height:39px;padding:7px}
+.toggles label{min-height:31px}.subhead{padding-top:9px;margin-top:2px}
+.gauge{max-width:276px}.vehicle{max-width:208px}.metrics{padding-top:12px}.metrics strong{font-size:22px}
+#plot{height:154px;margin-top:5px}.event{min-height:37px;padding-block:4px}#brief{margin-top:6px}
+}
+@media(max-width:1170px){
+:root{--p:17px;--g:14px}.wrap{width:95%}.top{gap:3vw}nav{gap:18px}nav button{font-size:14px}
+.layout{grid-template-columns:minmax(0,2fr) minmax(310px,1fr)}
+.metrics>div{padding-inline:10px}.metrics span{gap:5px}.metrics span i svg{width:16px}
+.event{gap:7px}.event time{font-size:12px}.event>i{padding:4px}h2{font-size:17px;gap:7px}.controls button{padding-inline:8px}
+}
+@media(max-width:980px){
+.top{flex-wrap:wrap;height:auto;gap:0;padding-top:14px}nav{order:3;width:100%;height:48px;justify-content:center;gap:8vw}
+.wrap{max-width:830px}.layout{grid-template-columns:1fr 1fr}.instruments,.trend{grid-column:1/-1}
+.events{grid-row:2;grid-column:2}#brief{align-content:start;display:flex;flex-direction:column;justify-content:space-evenly}
+.event{flex-wrap:wrap;min-height:57px}.dataGrid{grid-template-columns:1fr}
+#brief .event{font-size:15px;padding:14px 0}.intro{margin:16px 0}.dials{padding-block:14px}
+}
+@media(max-width:700px){
+.wrap{width:94%}.layout{grid-template-columns:1fr}.events{grid-row:auto;grid-column:auto}
+#clock,.local{display:none}.dials{grid-template-columns:1fr 1fr;row-gap:7px;padding-bottom:10px}
+.road{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+.vehicle{width:100%;max-width:170px;margin:auto}.gear b{font-size:23px}.signals button{padding:3px}
+.signals svg{width:20px;height:20px}.gear span{font-size:12px}
+.metrics{grid-template-columns:1fr 1fr;gap:15px}.metrics>div:nth-child(odd){border:0;padding:0}
+.metrics>div:nth-child(even){padding-left:18px}
+#brief .event{min-height:44px;padding:8px 0}.trend .panelHead{align-items:start;flex-direction:column}
+.legend{width:100%;justify-content:space-between;gap:8px}nav{gap:0;justify-content:space-between}nav i{display:none}
+.panelHead{flex-wrap:wrap}
+}
+@media(max-width:510px){
+:root{--p:14px;--g:12px}.brand{font-size:18px;gap:6px}.brand svg{width:27px}
+#link{font-size:13px;gap:7px}.intro{gap:4px}h1{font-size:21px}.intro .tools{gap:6px}
+.tools button{padding:7px;font-size:13px}#reset i{display:none}.tools .icon{background:none;border:none;padding:4px}
+.dials{margin-inline:-10px;padding-top:10px}.gauge .caption,.gauge .unit{font-size:19px}.gauge text{font-size:16px}
+.metrics span{font-size:14px}.stateWrap{font-size:13px;gap:5px}.signals{width:100%}
+#health{font-size:13px}#health span{flex-wrap:wrap;justify-content:center}
+#stale{flex-direction:column}.toggles label{min-height:39px}
+}
+@media(max-width:400px){
+#link i,.metrics span i,.panelHead h2 i{display:none}nav button{font-size:13px}
+h1{font-size:19px}#description{display:none}.tools button{padding:5px}.tools .icon{padding:0}
+.signals button{padding:0}.gear span{font-size:11px}.legend button{font-size:13px;gap:4px}.legend button:before{width:8px}
+#stats{grid-template-columns:1fr;gap:5px}dd{text-align:left;margin-bottom:6px}
+}
+@media(min-width:981px) and (max-height:950px){
+footer{display:none}
+}
+@media(min-width:981px) and (min-height:851px) and (max-height:925px){
+:root{--p:20px;--g:16px}.intro{margin-block:17px}.gauge{max-width:314px}
+#plot{height:174px}
+}
+@media(min-width:981px) and (max-height:790px){
+:root{--p:14px;--g:12px}.top{height:52px}.intro{margin-block:10px}
+.intro .tools button{padding-block:6px}.intro h1{font-size:23px}
+.gauge{max-width:252px}.dials{padding-block:0}.vehicle{max-width:204px}
+.panelHead{min-height:25px}.metrics{padding-top:10px}.metrics strong{margin-top:1px}
+.bar{margin-top:3px}.toggles label{min-height:29px}
+#drive{margin-top:10px;gap:7px}.subhead{padding-top:6px}
+#plot{height:142px}.events,.trend{padding-block:11px}#brief .event{min-height:35px}
+}
+@media(min-width:981px) and (max-width:999px){
+.top{height:60px}.intro{margin-block:12px}#drive{gap:8px}
+}
+@media(max-width:375px){
+.brand{font-size:16px}.brand svg{width:23px}nav button{font-size:12px}
+}
+#quit{width:100%;background:none;color:var(--red);margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#lampL.blink,#lampR.blink{opacity:1}}
+
+.top{gap:clamp(14px,3vw,60px)}nav{gap:clamp(14px,1.65vw,25px)}
+[data-source=demo] .labOnly,[data-source=labview] .simOnly,[data-source=labview] :is(.pedals,.power,#fault),.waiting main>section,.waiting nav{display:none!important}
+.waiting #link i,.waiting .local,.noSignal #link i,.noSignal .local{color:var(--amber)}
+.noSignal #link .switch,.waiting #link .switch{background:var(--amber)}
+.noSignal .local b,.waiting .local b{background:var(--amber)}
+#track{stroke:#8399ef;stroke-width:7}
+#smallMap{background:#0d151f}
+#summary{padding-right:8px}
+.lvHint,#labStatus{background:#172c3c;border:1px solid #24425b;padding:12px;border-radius:10px;font-size:14px;color:#bddef2}
+#labStatus{margin-bottom:14px;border-color:#83532e;color:#ffca85;background:#32261c}
+#connect{color:var(--mint)}#count{padding:0 6px;border-radius:20px;font-size:12px;background:var(--amber);color:#191610}
+.seg{display:flex;gap:2px;background:#0c121c;border-radius:8px;padding:3px}
+.seg button,#expand{border:none;color:#a8bbce;background:none;padding:5px 11px;min-height:28px;border-radius:6px}
+.seg button svg{width:16px;height:16px}.seg button[aria-pressed=true]{color:white;background:#253347}
+#expand{color:var(--mint);padding-right:0}
+#compact{display:grid;grid-template-columns:1.54fr 1fr;gap:22px;margin-top:12px;height:clamp(160px,19vh,204px)}
+#bigMap,#smallMap{overflow:hidden;border-radius:11px;min-height:0;background:#122233;position:relative}
+#bigMap{margin:18px 0;aspect-ratio:760/366}
+#roadMap{display:block;width:100%;height:100%}
+#smallMap #roadMap{position:absolute;inset:0}
+#summary{display:flex;flex-direction:column;justify-content:center;gap:7px}
+#summary strong{font-size:18px}
+#summary span,#progressTitle{font-size:15px;color:#c7d6e4}
+#summary small,#tripNotes small{color:var(--muted)}
+#summary .bar{margin:2px 0;height:5px}
+.journey{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(334px,1fr);gap:var(--g)}
+#tripStats{margin-top:18px}
+#tripStats strong{font-size:clamp(16px,1.48vw,22px)}
+#routes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#routes button{display:grid;gap:0;text-align:left;justify-content:stretch}
+#routes small{font-size:13px;color:#bfc8d5;font-weight:400}
+#routes [aria-pressed=true]{opacity:1;background:#113632;color:var(--mint);border-color:#2da993}
+.tripControls .tempControl{margin:15px 0 6px}
+#tripNotes{margin:14px 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:#aab9ce}
+#tripNotes span,.profile{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+#tripNotes b{color:#eef4fb}
+#regulate,#clearTrip{width:100%}
+.inspect{grid-template-columns:minmax(0,1fr) minmax(416px,1.2fr)}
+#inspection{max-width:485px;margin:auto;color:var(--mint)}
+#inspection svg{width:100%;display:block}
+#sensorPins{font-size:16px;font-weight:600}
+#sensorPins .issue,.check.issue strong{color:var(--amber)}
+#checks{margin:12px 0}
+.check{display:grid;grid-template-columns:1fr 1fr 90px;gap:10px;align-items:center;border-top:1px solid var(--line);padding:7px 0;font-size:15px}
+.check>span{display:flex;align-items:center;gap:10px}
+.check b{background:var(--mint);width:7px;height:7px;border-radius:10px}
+.check.issue b{background:var(--amber)}
+.check strong{font-size:14px;font-weight:500;color:#b0bed0}
+.check button{padding:5px 8px;font-size:14px}
+.check.issue button{border-color:#8a653e;color:var(--amber);background:#30291e}
+.diagActions{display:flex;gap:8px;flex-wrap:wrap}
+.machine{margin-top:var(--g)}#steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+#steps b{flex:auto;text-align:center;color:#a6b5c9;border:1px solid var(--line);padding:10px;background:#151f2d;border-radius:7px;font:15px Consolas,monospace}
+#steps .active{color:var(--mint);background:#143c35;border-color:#377869}
+#replayFrame{padding:14px;color:#c4d6ed;line-height:1.8;border-radius:10px;background:#0b131f}
+#replayFrame b{font-size:21px;color:var(--mint)}
+#seek{margin:20px 0}
+#guide{max-height:91vh}
+#stats{margin:12px 0;padding:13px 0;gap:8px}
+#json{max-height:370px}
+@media(min-width:981px) and (max-height:800px){
+#compact{height:143px;margin-top:9px}#summary{gap:4px}
+#tripNotes{margin:8px 0}#tripNotes span{margin-bottom:3px}
+#routes{margin-top:9px}#routes button{padding-block:6px}
+.check{padding-block:5px}.machine{padding-block:12px}#inspection{max-width:416px}
+}
+@media(max-width:1160px){nav i{display:none}.top{gap:18px}nav{gap:17px}}
+@media(max-width:980px){nav{width:100%;gap:4vw}.top{gap:0}
+.journey,.inspect{grid-template-columns:1fr}#bigMap{max-height:365px}
+#routes{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:740px){
+#summary{gap:4px}#summary span{font-size:13px}
+#routes{grid-template-columns:1fr 1fr}
+#clock,.intro .local{display:none}nav{gap:5px;justify-content:space-between}
+.intro{flex-wrap:wrap}.intro .tools{gap:6px;flex-wrap:wrap}
+#connect{padding:6px 8px}.tools button{font-size:13px}
+#compact{height:150px;gap:10px}
+}
+@media(max-width:540px){
+nav button{font-size:13px}#summary strong{font-size:16px}
+#compact{display:flex;flex-direction:column;height:auto}
+#smallMap{aspect-ratio:760/366}
+#summary{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:14px}
+#summary .bar{width:100%;order:1}
+.intro h1{font-size:20px}.intro{gap:9px}.intro .tools{width:100%;justify-content:space-between}
+#reset i,.intro .local{display:inline-flex}.intro .local{padding-left:8px;font-size:12px}.intro>div{gap:8px;width:100%;justify-content:space-between}
+nav button{gap:3px}#count{padding:0 3px}
+#steps b{padding:7px;font-size:14px}.check{grid-template-columns:1fr .8fr 72px;gap:5px;font-size:14px}
+.check strong{font-size:13px}.check>span{gap:4px}.check button{padding:5px}
+#expand{font-size:13px;padding:0}.seg button{font-size:13px;padding:4px 7px}
+.history .tools{display:flex;gap:5px;flex-wrap:wrap}
+}
+@media(max-width:420px){
+nav{height:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.seg i{display:none}.intro .local{border-left:0;padding:0}.intro .local b{display:none}
+#summary small{display:none}
+#tripStats strong{font-size:15px}
+}
+@media(max-width:360px){.intro .local{display:none}.tools button i{display:none}.icon i{display:flex}}
+
+</style>
+</head>
+<body data-source="demo">
+<header class="mast"><div class="wrap top">
+<div class="brand"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path fill="currentColor" d="M0 3h8l10 17L28 3h8L18 32zM12 3h12l-6 10z"/></svg>VECTOR <b>IoT</b></div>
+<nav aria-label="Vues">
+<button data-page="home" aria-current="page"><i data-i="grid"></i>Conduite</button>
+<button data-page="trip"><i data-i="map"></i>Trajet</button>
+<button data-page="diag"><i data-i="tool"></i>Diagnostic <span id="count" hidden></span></button>
+<button data-page="data"><i data-i="pulse"></i>Télémétrie</button>
+<button data-page="log"><i data-i="list"></i>Journal</button>
+</nav>
+<div class="linkBox"><button id="link" aria-pressed="true" title="Interrompre ou rétablir la liaison virtuelle"><i data-i="wifi"></i><span id="linkLabel">Liaison simulée</span><b class="switch"></b></button></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1 id="title">Tableau de bord</h1><span class="local"><b></b><span id="sourceName">Simulation locale</span></span></div>
+<div class="tools"><time id="clock"></time><button id="connect"><i data-i="plug"></i><span id="connectTitle">LabVIEW</span></button><button class="icon" id="help" aria-label="Guide des commandes" title="Guide des commandes"><i data-i="help"></i></button><button id="reset"><i data-i="reset"></i><span id="resetText">Réinitialiser</span></button></div></div>
+<aside id="labStatus" hidden role="status"></aside>
+<aside id="stale" role="status" hidden><span id="staleMsg"></span><button id="restore">Reconnecter</button></aside>
+<section id="home" class="layout" aria-label="Vue d’ensemble">
+<article class="panel instruments">
+<div class="panelHead"><h2><i data-i="dial"></i>Instruments</h2><div class="stateWrap"><span id="description"></span><strong id="state" role="status">INIT</strong></div></div>
+<div class="dials">
+<div class="gauge" id="speedGauge" role="img"></div>
+<div class="road">
+<div class="signals">
+<button id="left" title="Clignotant gauche" aria-label="Clignotant gauche" aria-pressed="false"><i data-i="arrow"></i></button>
+<div class="gear"><b id="gear">N</b><span>Rapport</span></div>
+<button id="right" title="Clignotant droit" aria-label="Clignotant droit" aria-pressed="false"><i data-i="arrow"></i></button>
+</div>
+<div class="vehicle" aria-hidden="true">
+<svg viewBox="0 0 280 155" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="lanes" x2="0" y2="1"><stop stop-color="#80a7c3" stop-opacity="0"/><stop offset=".55" stop-color="#6c8599" stop-opacity=".65"/><stop offset="1" stop-color="#60849e" stop-opacity="0"/></linearGradient>
+ <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".13" stop-color="#99adbf"/><stop offset=".38" stop-color="#dae4f1"/><stop offset=".49" stop-color="#eff7fc"/><stop offset=".55" stop-color="#8698af"/><stop offset=".68" stop-color="#35495c"/><stop offset=".78" stop-color="#778ba0"/><stop offset=".94" stop-color="#303d4d"/><stop offset="1" stop-color="#1a2232"/></linearGradient>
+ <linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#0e161f"/><stop offset=".65" stop-color="#304359"/><stop offset="1" stop-color="#080f19"/></linearGradient>
+ <linearGradient id="face"><stop stop-color="#283746"/><stop offset=".2" stop-color="#afbbc8"/><stop offset=".48" stop-color="#758798"/><stop offset=".82" stop-color="#c3cfdd"/><stop offset="1" stop-color="#2e4053"/></linearGradient>
+ <radialGradient id="asphalt"><stop stop-color="#6b90b2" stop-opacity=".28"/><stop offset="1" stop-color="#557caa" stop-opacity="0"/></radialGradient>
+ <radialGradient id="reflect"><stop stop-color="#ff353f" stop-opacity=".53"/><stop offset="1" stop-color="#e31838" stop-opacity="0"/></radialGradient>
+ <filter id="glow" x="-40%" y="-130%" width="180%" height="360%"><feGaussianBlur stdDeviation="3.3"/></filter>
+ <g id="sideCar">
+ <path fill="#070a10" d="M55 92h24v29q-4 4-22 1z"/>
+ <path fill="#6a7d8f" d="M75 61l-13-7q-2-6-16-3l-1 6 25 8z"/>
+ <path fill="#c9d3df" d="M45 54q9-7 17 0l-2 2z"/>
+ </g>
+ <g id="sideLamp">
+ <path d="M56 77q19 3 61 4l-19 12-33-3z" fill="#110d15"/>
+ <path d="M60 81l47 3-13 5-27-3z" fill="#ff0921" filter="url(#glow)"/>
+ <path d="M60 81l46 3-13 5-26-3z" fill="#fd1424"/>
+ <path d="M61 81.5l39 2.8-9 2.5-22-2z" fill="#ffb1a4"/>
+ <path d="M62 95q4 6 37 8l-28 3z" fill="#263243"/>
+ <path d="M64 104l16 2" stroke="#fd423e" stroke-width="2"/>
+ <path d="M66 108l28 1 12 10-35-3z" fill="#0c141e"/>
+ <path d="M75 112l15 1 3 3-15-1z" stroke="#82929f" fill="#0a0d13"/>
+ </g>
+</defs>
+<ellipse cx="140" cy="94" rx="140" ry="67" fill="url(#asphalt)"/>
+<path d="M93 0L2 155h9L93 0m94 0 91 155h-9L187 0" fill="url(#lanes)"/>
+<ellipse cx="140" cy="123" rx="99" ry="12" fill="#05080d" filter="url(#glow)"/>
+<g id="reflection"><ellipse cx="75" cy="128" rx="43" ry="14" fill="url(#reflect)"/><ellipse cx="205" cy="128" rx="43" ry="14" fill="url(#reflect)"/></g>
+<use href="#sideCar"/><use href="#sideCar" transform="translate(280) scale(-1 1)"/>
+<path d="M55 94q-6-22 2-27l13-7 21-25q7-7 49-7t49 7l21 25 13 7q8 5 2 27l-6 18q-14 9-79 9t-79-9z" fill="url(#silver)"/>
+<path d="M77 61l18-26q45-8 90 0l18 26q-63 8-126 0" fill="url(#glass)" stroke="#424e60" stroke-width="1.5"/>
+<path d="M80 60l17-24 42-3-35 28z" fill="#55748a" opacity=".26"/>
+<path d="M124 34.5h32" stroke="#f95056" stroke-width="1.8" id="brakeLamp"/>
+<path d="M54 75Q140 83 226 75L221 99 190 107H90L59 98z" fill="url(#face)"/>
+<path d="M57 72q83 7 166 0l-3 4q-80 7-160 0" fill="#324052"/>
+<path d="M57 71q83 6 166 0" stroke="#f3f7fe" fill="none"/>
+<path d="M55 79q85 7 170 0l-7 9-78 2-78-2z" fill="#131722"/>
+<path d="M61 82q79 7 158 0" stroke="#ec2337" fill="none" stroke-width="1.8"/>
+<use href="#sideLamp"/><use href="#sideLamp" transform="translate(280) scale(-1 1)"/>
+<path d="M136 84l4 5 4-5" fill="none" stroke="#e1eaf4" stroke-width="1.6"/>
+<path d="M108 92h64l-9 13h-46z" fill="#27303c"/>
+<rect x="120" y="94" width="40" height="9" rx="1.5" fill="#131c25"/>
+<text x="140" y="101" font-size="7" fill="#e4ecf6" font-family="Arial" font-weight="bold" text-anchor="middle" letter-spacing="1">VECTOR</text>
+<path d="M87 111h106l-14 10h-78z" fill="#0b121b"/><path d="M104 115h72" stroke="#323c4a" stroke-width="2"/>
+<path id="lampL" d="M60 81l44 3-11 5-26-3z" fill="#ffb315"/><path id="lampR" d="M220 81l-44 3 11 5 26-3z" fill="#ffb315"/>
+</svg>
+
+</div>
+<div id="health" role="status"></div>
+</div>
+<div class="gauge" id="rpmGauge" role="img"></div>
+</div>
+<div class="metrics">
+<div><span><i data-i="fuel"></i>Carburant</span><strong id="fuel"></strong><div class="bar"><b id="fuelBar"></b></div></div>
+<div><span><i data-i="temp"></i>Temp. moteur</span><strong id="temp"></strong><div class="bar"><b id="tempBar"></b></div></div>
+<div><span><i data-i="road"></i>Distance</span><strong id="distance"></strong></div>
+<div><span><i data-i="timer"></i>0–100 km/h</span><strong id="chrono"></strong></div>
+</div>
+</article>
+<article class="panel controls">
+<div class="panelHead"><h2><i data-i="sliders"></i>Commandes</h2><label class="demo simOnly"><input type="checkbox" id="demo" checked>Démo<b class="switch"></b></label><strong class="labOnly badge">VI 2015</strong></div>
+<fieldset id="drive"><legend class="sr">Conduite</legend>
+<p class="labOnly lvHint">Utilisez les boutons <b>Démarrer, Accélérer, Freiner et ACK</b> sur la face avant de LabVIEW. Réglez les capteurs ici.</p>
+<button id="power" class="power"><i data-i="power"></i><span id="powerLabel">Démarrer le moteur</span></button>
+<div class="pedals"><button id="accel" aria-pressed="false"><i data-i="fast"></i>Accélérer</button><button id="brake" aria-pressed="false"><i data-i="brake"></i>Freiner</button></div>
+<div class="subhead"><h3 id="inputTitle">Capteurs virtuels</h3><button id="advanced" title="Réglages supplémentaires" aria-label="Réglages supplémentaires"><i data-i="settings"></i></button></div>
+<div class="tempControl"><label for="sensor">Température moteur</label><output for="sensor" id="sensorVal">85 °C</output>
+<input aria-describedby="tempHint" id="sensor" type="range" min="0" max="140" value="85"><span class="sr" id="tempHint">Un défaut apparaît à 110 °C lorsque le moteur tourne.</span>
+</div>
+<div class="toggles">
+<label><i data-i="belt"></i>Ceinture attachée<input type="checkbox" id="seatbelt" checked><b class="switch"></b></label>
+<label><i data-i="door"></i>Portière fermée<input type="checkbox" id="doorClosed" checked><b class="switch"></b></label>
+<label><i data-i="abs"></i>ABS activé<input type="checkbox" id="abs" checked><b class="switch"></b></label>
+</div>
+<div id="fault" hidden><p id="faultText"></p><button id="ack">Acquitter le défaut</button></div>
+</fieldset>
+</article>
+<article class="panel trend">
+<div class="panelHead"><div class="seg"><button id="mini" aria-pressed="true"><i data-i="map"></i>Trajet</button><button id="curves" aria-pressed="false"><i data-i="pulse"></i>Courbes</button></div><button id="expand">Voir le trajet</button><div id="chartLegend" class="legend" hidden><button id="showSpeed" aria-pressed="true">Vitesse</button><button id="showRpm" aria-pressed="true">Régime</button><select id="range" aria-label="Durée du graphique"><option value="30">30 s</option><option value="60">1 min</option><option value="120">2 min</option></select></div></div>
+<div id="compact"><div id="smallMap"></div><div id="summary"></div></div>
+<div id="plot" hidden><svg id="chart" role="img" aria-label="Évolution de la vitesse et du régime"></svg><div id="hover" hidden></div></div>
+</article>
+<article class="panel events">
+<div class="panelHead"><h2><i data-i="list"></i>Événements récents</h2><button id="all">Tout voir</button></div>
+<ol id="brief"></ol></article>
+</section>
+<section id="trip" hidden aria-label="Trajet">
+<div class="journey">
+<article class="panel atlas">
+<div class="panelHead"><h2><i data-i="map"></i><span id="routeTitle">Circuit mixte</span></h2><span class="badge">Carte fictive</span></div>
+<div id="bigMap"><svg id="roadMap" viewBox="0 0 760 366" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Position sur une carte fictive calculée à partir de la distance">
+<defs>
+<pattern id="blocks" width="102" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path fill="#1b2939" d="M2 2h43v26H2zM50 2h49v26H50zM2 33h20v40H2zM27 33h42v40H27zM74 33h25v40H74z"/><path fill="none" stroke="#253548" stroke-width="3" d="M0 0h102v76H0zM0 30h102"/></pattern>
+<pattern id="suburb" width="69" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(21)"><path fill="#1c2938" stroke="#293747" stroke-width="2" d="M0 0h69v44H0zM24 0v44M0 19h69"/></pattern>
+<pattern id="park" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#152f30"/><circle cx="7" cy="5" r="3" fill="#1c3a37"/><circle cx="19" cy="18" r="5" fill="#173532"/></pattern>
+<radialGradient id="halo"><stop stop-color="#3be6bd" stop-opacity=".6"/><stop offset="1" stop-color="#3be6bd" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="#111c2a" d="M0 0h760v366H0z"/><path fill="url(#blocks)" d="M0 0h760v366H0z"/>
+<path fill="url(#suburb)" d="M356-5h410v380H289q70-44 121-200Z"/>
+<path fill="url(#park)" d="M0 0h235l-25 35-122 57-35 57-53-9zM760 117l-35-23-47 86-59 29-79 83-36 80h256zM204 182l96-43 27 61-98 43z"/>
+<g fill="none" stroke="#2a4c48" stroke-width="2"><path d="M525 365Q574 257 666 231T756 124M552 372Q619 264 672 261T768 155M595 370Q645 289 684 289T760 217M622 370Q652 320 696 320T760 267"/></g>
+<path d="M305-10C356 46 436 82 399 164S360 293 454 386" fill="none" stroke="#27526e" stroke-width="44"/>
+<path d="M305-10C356 46 436 82 399 164S360 293 454 386" fill="none" stroke="#163c58" stroke-width="37"/>
+<g fill="none" stroke="#3a4c60" stroke-width="7">
+<path d="M-8 284L281 157Q314 140 378 143L692 146Q735 145 764 118M56-5l114 253 1 126M-10 91L141 36l215 9 406 148M-5 332L566 271l117-33 76-84M327 370l-44-88L710-5M530-5l-85 237-39 134"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path id="track" stroke="#8399ef" stroke-width="7"/>
+<path id="passed" stroke="#3be6bd" stroke-width="7" pathLength="100"/>
+</g>
+<g font-family="Segoe UI,Arial" font-size="16" font-weight="600" fill="#a2b8cb" stroke="#13202d" paint-order="stroke" stroke-width="4" letter-spacing="2">
+<text x="38" y="42">PARC NORD</text><text x="170" y="168">CENTRE</text><text x="480" y="118">LES QUAIS</text><text x="591" y="335">COLLINES</text></g>
+<g id="startPin"><circle r="9" fill="#0d1724" stroke="white" stroke-width="3"/><circle r="4" fill="white"/></g>
+<g id="pin"><circle r="40" fill="url(#halo)"/><circle r="19" fill="#29d5b0" stroke="#cefff4" stroke-width="3"/><path fill="#071d20" d="M11 0-9-9-5 0-9 9Z"/></g>
+</svg>
+</div>
+<div id="progressTitle"></div><div class="bar"><b id="routeBar"></b></div>
+<div class="metrics" id="tripStats"></div>
+</article>
+<article class="panel tripControls">
+<div class="panelHead"><h2>Parcours</h2><span id="routeMode" class="badge"></span></div>
+<div id="routes"></div>
+<p id="routeInfo" class="muted"></p>
+<div class="simOnly">
+<button id="autodrive" class="confirm">Activer la démo</button>
+<div class="tempControl"><label for="target">Régulateur de vitesse</label><output id="setpoint" for="target">90 km/h</output><input id="target" type="range" min="30" max="130" value="90" step="5"></div>
+<button id="regulate">Activer le régulateur</button></div>
+<div id="tripNotes"></div>
+<button id="clearTrip"><i data-i="reset"></i>Nouveau trajet</button>
+</article></div></section>
+<section id="diag" hidden aria-label="Diagnostic">
+<div class="journey inspect"><article class="panel">
+<div class="panelHead"><h2><i data-i="tool"></i>État du véhicule</h2><span class="badge" id="diagState"></span></div>
+<div id="inspection"><svg viewBox="0 0 440 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vue de dessus du véhicule avec points de contrôle">
+<defs><linearGradient id="bodyPaint"><stop stop-color="#384b60"/><stop offset=".09" stop-color="#c9d6e0"/><stop offset=".25" stop-color="#6b8499"/><stop offset=".5" stop-color="#8c9daf"/><stop offset=".74" stop-color="#768da2"/><stop offset=".91" stop-color="#e2ecf2"/><stop offset="1" stop-color="#35485d"/></linearGradient>
+<radialGradient id="mist"><stop stop-color="#5480a3" stop-opacity=".25"/><stop offset="1" stop-color="#122332" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="220" cy="176" rx="200" ry="175" fill="url(#mist)"/>
+<g fill="none" stroke="#2a394b" stroke-dasharray="4 7"><circle cx="220" cy="176" r="138"/><circle cx="220" cy="176" r="165"/><path d="M0 176h440M220 0v352"/></g>
+<g fill="#080f1a"><rect x="141" y="67" width="26" height="61" rx="7"/><rect x="273" y="67" width="26" height="61" rx="7"/><rect x="141" y="226" width="26" height="61" rx="7"/><rect x="273" y="226" width="26" height="61" rx="7"/></g>
+<path d="M220 16Q157 16 152 47L148 98 153 176 148 260 152 307Q154 335 220 336Q286 335 288 307L292 260 287 176 292 98 288 47Q283 16 220 16" fill="url(#bodyPaint)" stroke="#9badc2"/>
+<path d="M160 108Q220 78 280 108L266 158Q220 140 174 158ZM175 246Q220 259 265 246L279 283Q220 303 161 283Z" fill="#132435" stroke="#384c60" stroke-width="3"/>
+<path d="M157 128L172 168V235L156 268ZM283 128L268 168V235L284 268Z" fill="#101f2e"/>
+<path d="M159 123l-19 9v8l20-5M281 123l19 9v8l-20-5" fill="#879bad"/>
+<rect x="180" y="160" width="80" height="75" rx="15" fill="#1b2a3c" stroke="#acbbc8" stroke-width="2"/>
+<path d="M160 57l5-17 33-13M280 57l-5-17-33-13" fill="none" stroke="#effbff" stroke-width="6"/>
+<path d="M159 300l6 14 36 8M281 300l-6 14-36 8" fill="none" stroke="#fd5165" stroke-width="6"/>
+<g id="sensorPins"></g>
+</svg>
+</div>
+<p id="diagHelp" class="muted"></p>
+</article>
+<article class="panel">
+<div class="panelHead"><h2>Contrôle des capteurs</h2><span class="badge" id="diagTotal"></span></div>
+<p class="muted" id="diagSource">Déclenchez une alerte avec Tester. Corrigez la cause avant d’acquitter un défaut moteur.</p>
+<div id="checks"></div>
+<div class="diagActions"><button id="repair">Corriger les capteurs</button><button id="diagAck" class="simOnly">Acquitter</button></div>
+</article></div>
+<article class="panel machine"><div class="panelHead"><h2>Machine à états</h2><span id="why"></span></div><div id="steps"></div></article>
+</section>
+<dialog id="connection"><form method="dialog"><div class="panelHead"><h2><i data-i="plug"></i>Liaison LabVIEW 2015</h2><button aria-label="Fermer" class="icon"><i data-i="close"></i></button></div>
+<div class="simOnly"><p>Vous consultez la démo autonome. Pour lire votre VI, ouvrez <b>Connecter_LabVIEW.exe</b> dans ce même dossier Windows.</p><p>Le lanceur ouvre le VI et une nouvelle page locale reliée à LabVIEW. Gardez sa console ouverte.</p></div>
+<p class="labOnly" id="nativeVersion"></p>
+<p><b>Dans LabVIEW</b> · Réglez le capteur à 85 °C, fermez la portière et attachez la ceinture. Cliquez sur DÉMARRER puis ACCÉLÉRER.</p>
+<p><b>Dans le navigateur connecté</b> · Vérifiez la vitesse et essayez une commande de capteur. Pour sortir, cliquez sur QUITTER dans le VI et fermez la console.</p>
+<button class="confirm">Compris</button></form></dialog>
+<dialog id="replay"><form method="dialog"><div class="panelHead"><h2>Relecture des mesures</h2><button class="icon" aria-label="Fermer"><i data-i="close"></i></button></div></form>
+<p class="muted">Copie des dernières trames reçues. La session continue en arrière-plan.</p>
+<div id="replayFrame"></div><input type="range" id="seek" min="0" max="1" value="0" aria-label="Position de lecture">
+<div class="panelHead"><button id="play">Lire</button><span id="elapsed"></span><select id="pace" aria-label="Vitesse de relecture"><option value="1">× 1</option><option value="2">× 2</option><option value="5">× 5</option></select></div>
+</dialog>
+
+<section id="data" hidden aria-label="Télémétrie">
+<div class="dataGrid">
+<article class="panel"><div class="panelHead"><h2><i data-i="wifi"></i>Liaison virtuelle</h2><b class="badge" id="connected"></b></div>
+<p id="dataSource" class="muted">Mesures générées dans le navigateur. Le profil perturbé retarde les trames périodiques de 400 ms et en perd une sur quatre. Les commandes restent prioritaires.</p>
+<label class="profile simOnly">Profil réseau <select id="network"><option value="normal">Stable · 5 Hz</option><option value="eco">Économique · 1 Hz</option><option value="rough">Perturbée · 5 Hz</option></select></label>
+<dl id="stats"></dl>
+<h2>Machine à états</h2><div id="states"></div>
+</article>
+<article class="panel"><div class="panelHead"><h2><i data-i="code"></i>Dernière trame</h2><button id="copy">Copier le JSON</button></div>
+<pre id="json" tabindex="0"></pre></article></div>
+<article class="panel history"><div class="panelHead"><h2>Trames reçues</h2><div class="tools"><button id="review">Relecture</button> <button id="csv"><i data-i="download"></i>Exporter en CSV</button></div></div>
+<p class="muted">Les dix dernières trames sont affichées. L’export contient jusqu’à deux minutes de mesures reçues.</p>
+<div class="tableWrap" tabindex="0"><table><thead><tr><th>N°</th><th>Heure</th><th>État</th><th>km/h</th><th>tr/min</th><th>Rapport</th><th>°C moteur</th><th>°C liquide</th><th>Carburant</th><th>Distance</th></tr></thead><tbody id="rows"></tbody></table></div>
+</article></section>
+<section class="panel" id="log" hidden aria-label="Journal des événements">
+<div class="panelHead"><h2>Journal de la session</h2><select aria-label="Filtrer les événements" id="filter"><option value="all">Tout afficher</option><option value="warn">Alertes</option><option value="state">États</option><option value="link">Liaison</option><option value="cmd">Commandes</option></select></div>
+<p class="muted">Les 200 événements les plus récents sont conservés en mémoire pendant la session.</p>
+<ol id="journal"></ol></section>
+<footer>VECTOR IoT <span>·</span> Simulateur automobile <span>·</span> Données virtuelles</footer>
+</main>
+<dialog id="options"><form method="dialog"><div class="panelHead"><h2>Capteurs supplémentaires</h2><button aria-label="Fermer" class="icon"><i data-i="close"></i></button></div>
+<div class="tempControl simOnly"><label for="fuelSlider">Réservoir</label><output for="fuelSlider" id="fuelValue"></output><input type="range" id="fuelSlider" min="0" max="100"></div>
+<div class="toggles"><label>Contact du feu de frein<input type="checkbox" id="brakeSwitch" checked><b class="switch"></b></label></div><p class="muted simOnly">La réserve s’allume sous 12 %. À 0 %, le moteur passe en défaut.</p>
+<button class="confirm">Fermer les réglages</button><button class="simOnly" id="quit">Terminer la simulation</button></form></dialog>
+<dialog id="guide"><form method="dialog"><div class="panelHead"><h2>Prise en main</h2><button aria-label="Fermer" class="icon"><i data-i="close"></i></button></div>
+<p>Dans <b>Trajet</b>, la position avance selon la distance reçue sur un circuit fictif. Dans <b>Diagnostic</b>, testez puis corrigez les alertes. La <b>Télémétrie</b> permet de revoir et d’exporter les mesures.</p>
+<p class="labOnly">Le VI fournit les mesures. Utilisez la face avant pour les événements de conduite. Les changements de capteurs sont envoyés depuis cette page et relus dans le VI. Une interruption fige les mesures reçues.</p>
+<div class="simOnly"><p>La <b>démo</b> simule un trajet en boucle. Passez en manuel en désactivant la démo ou en utilisant une pédale. Un second clic sur la même pédale maintient la vitesse atteinte.</p>
+<p><b>Réinitialiser</b> efface la session et ramène le véhicule à l’arrêt. Attendez READY, puis démarrez le moteur et accélérez pour mesurer le 0–100 km/h.</p>
+<p><b>Défaut moteur</b> · Montez le capteur à 110 °C ou plus en conduite. Revenez à 85 °C, puis acquittez le défaut. La roue dentée donne accès au réservoir et au feu de frein.</p>
+<p><b>Liaison simulée</b> · Coupez-la pour figer les mesures reçues. Le véhicule virtuel poursuit son trajet. La reconnexion affiche les mesures actuelles.</p>
+<p class="muted">Cette démo est autonome. Pour recevoir les données du VI, lancez Connecter_LabVIEW.exe depuis le dossier de la V60.</p></div>
+<button class="confirm">Compris</button></form></dialog>
+<noscript>Activez JavaScript pour utiliser le simulateur local.</noscript>
+<script>
+/* Modèle pédagogique local. Chaque commande est traitée dans l'ordre de réception. */
+(function (root) {
+  'use strict';
+  const states = ['INIT','SPLASH','READY','RUN','FAULT','ERROR','SHUTDOWN'];
+  const clamp = (x,a,b) => Math.min(b,Math.max(a,x));
+  class DashboardSim {
+    constructor() {
+      this.inputs = {seatbelt:true,doorClosed:true,abs:true,brakeSwitch:true,tempSensor:85,direction:0,voltage:13.8,pressure:2.4};
+      this.fuel=74;
+      this.distance=0;
+      this.time=0;
+      this.enter('INIT');
+    }
+    enter(name) {
+      this.state=name;
+      this.age=0;
+      this.demand=0;
+      if (name!=='RUN') {
+        this.speed=0;
+        this.time0100=0;
+        this.captured=false;
+      }
+    }
+    updateInputs(partial) {
+      if (!partial || this.state==='SHUTDOWN') return this.snapshot();
+      for (const key of Object.keys(this.inputs)) {
+        const v=partial[key];
+        if (key==='tempSensor' && Number.isFinite(v)) this.inputs[key]=clamp(v,0,140);
+        else if(key==='pressure' && Number.isFinite(v))this.inputs[key]=clamp(v,0,4);
+        else if(key==='voltage' && Number.isFinite(v))this.inputs[key]=clamp(v,0,16);
+        else if (key==='direction' && Number.isFinite(v)) this.inputs[key]=Math.round(clamp(v,-1,1));
+        else if (typeof this.inputs[key]==='boolean' && typeof v==='boolean') this.inputs[key]=v;
+      }
+      if (Number.isFinite(partial.fuel)) this.fuel=clamp(partial.fuel,0,100);
+      this.check();
+      return this.snapshot();
+    }
+    check() {
+      if (this.state==='RUN' && (this.inputs.tempSensor>=110 || this.fuel<=0)) this.enter('FAULT');
+    }
+    dispatch(action) {
+      if (action==='RESET') Object.assign(this,new DashboardSim());
+      else if (this.state!=='SHUTDOWN') {
+        if (action==='QUIT') this.enter('SHUTDOWN');
+        else if (action==='STOP') this.enter('READY');
+        else if (this.state==='READY' && action==='START') this.enter('RUN');
+        else if (this.state==='FAULT' && action==='ACK' && this.inputs.tempSensor<110 && this.fuel>0) this.enter('RUN');
+        else if (this.state==='RUN') {
+          if (action==='ACCEL') this.demand=this.demand===1?0:1;
+          if (action==='BRAKE') this.demand=this.demand===-1?0:-1;
+          if (action==='HOLD') this.demand=0;
+        }
+        this.check();
+      }
+      return this.snapshot();
+    }
+    advance(dt) {
+      if (this.state==='SHUTDOWN') return;
+      if (this.state==='INIT') this.enter('SPLASH');
+      this.age+=dt;
+      this.time+=dt;
+      if(this.state==='SPLASH' && this.age>=2.5-1e-9) this.enter('READY');
+      if(this.state!=='RUN') return;
+      const v=this.speed;
+      // La consigne neutre maintient la vitesse. Calibration pédagogique du 0-100.
+      const rate=this.demand>0 ? this.demand*(100/11.96)*Math.min(1,Math.max(.26,(250-v)/135))
+                  : this.demand*18;
+      this.speed=clamp(v+rate*dt,0,240);
+      const km=(v+this.speed)*.5*dt/3600;
+      this.distance+=km;
+      this.fuel=Math.max(0,this.fuel-km*(this.demand>0?.23:.14)-dt*.00045);
+      if (!this.captured && this.speed>0) {
+        if (this.speed>=100-1e-8 && rate>0) {
+          this.time0100+=clamp((100-v)/rate,0,dt);
+          this.captured=true;
+        } else this.time0100+=dt;
+      }
+      if (this.speed===0 && !this.captured) this.time0100=0;
+      this.check();
+    }
+    step(seconds) {
+      if (!Number.isFinite(seconds) || seconds<0 || seconds>600) throw new RangeError('Pas temporel invalide');
+      while(seconds>1e-10) { const dt=Math.min(.02,seconds); this.advance(dt); seconds-=dt; }
+      return this.snapshot();
+    }
+    snapshot() {
+      const i=this.inputs, v=this.speed, run=this.state==='RUN';
+      const gear=run?1+[21,42,64,88,124].filter(t=>v>=t).length:0;
+      const rpm=run?Math.min(9000,Math.max(850,v*[0,240,128,85,61,45,33][gear]+Math.max(this.demand,0)*240)):0;
+      return {
+        state:this.state,stateCode:states.indexOf(this.state),speed:v,rpm,fuel:this.fuel,
+        temp:i.tempSensor,coolant:Math.max(0,i.tempSensor-4),distance:this.distance,gear,
+        time0100:this.time0100,captured:this.captured,timestamp:this.time,
+        inputs:{...i},demand:this.demand,
+        warnings:{door:!i.doorClosed,seatbelt:!i.seatbelt,temp:i.tempSensor>=110,
+          speed:v>130,fuel:this.fuel<12,abs:!i.abs,brakeLight:!i.brakeSwitch,
+          battery:i.voltage<12,tyre:i.pressure<1.9,
+          left:i.direction===-1,right:i.direction===1}
+      };
+    }
+  }
+  DashboardSim.states=Object.freeze(states);
+  if(typeof module!=='undefined' && module.exports) module.exports=DashboardSim;
+  else root.DashboardSim=DashboardSim;
+})(globalThis);
+
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const paths={
+  map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16',
+  tool:'M21 5l-5 5-3-3 5-5a6 6 0 0 0-8 8l-7 7a2.9 2.9 0 0 0 4 4l7-7A6 6 0 0 0 21 5Z',
+  plug:'M9 3v5m6-5v5M5 8h14M7 8v5a5 5 0 0 0 10 0V8M12 18v4',
+  grid:'M3 3h7v7H3z M14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  pulse:'M2 12h5l3-9 4 18 3-9h5', list:'M8 5h13M8 12h13M8 19h13M3 5h.6M3 12h.6M3 19h.6',
+  wifi:'M2 8q10-9 20 0M5.5 12q6.5-6 13 0M9 16q3-3 6 0M12 20h.1',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17h.1',
+  reset:'M3 4v6h6M3 10a9 9 0 1 1 .6 6',dial:'M3 18a10 10 0 1 1 18 0z M12 14l5-6M6 12h1m5-6v1m5 5h1',
+  arrow:'M2 12l10-9v5h10v8H12v5z', fuel:'M2 21h13M4 21V4q0-1 1-1h8q1 0 1 1v17M4 10h10M14 13h2q1 0 1 1v3a2 2 0 0 0 4 0V9l-4-5M21 10h-2V7',
+  temp:'M9 14V5a3 3 0 1 1 6 0v9a5 5 0 1 1-6 0M12 17v-7M18 6h3m-3 4h2',
+  road:'M7 3 2 21M17 3l5 18M12 3v3m0 4v4m0 4v3',timer:'M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 14l3-4M9 2h6M12 2v4M18 8l2-2',
+  sliders:'M3 6h4m4 0h10M3 18h10m4 0h4M3 12h10m4 0h4 M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  power:'M12 2v10M6 5a9 9 0 1 0 12 0', fast:'M4 17l8-7 8 7M4 11l8-7 8 7',
+  brake:'M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M12 10v4',
+  settings:'M10 2h4l.7 2.7 2 .9 2.5-1.2 2.1 3.3-1.8 2.2.2 2.4 2.3 1.9-1.5 3.6-2.9-.3-1.8 1.6-.5 2.6h-5.1l-.9-2.5-2.3-1.5-2.8.5-2-3.8 2.1-2.1.1-2.3-1.7-2.2 2.3-3.4L7.6 5.6l1.9-.9zM15.4 12a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 1 1 6.8 0',
+  belt:'M14.5 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M5 16l14-7M5 17l14 2M7 21v-8q0-3 4-3h3q3 0 3 3v8',
+  door:'M3 11l7-8h10v18H3zM4 11h16m-6 4h3',abs:'M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M6 12a6 6 0 1 1 12 0 6 6 0 1 1-12 0M10 14l2-5 2 5m-3-1h2',
+  check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M7 12l3 3 7-7',
+  warning:'M10.5 4a1.7 1.7 0 0 1 3 0L22 19q.5 2-2 2H4q-2.5 0-2-2zM12 9v5m0 3h.1',
+  code:'M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18',download:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5',close:'M5 5l14 14M19 5 5 19'
+};
+function icon(name){return '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg></i>'}
+document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i));
+function polar(angle,r){
+  const rad=(angle-90)*Math.PI/180;
+  return [140+r*Math.cos(rad),140+r*Math.sin(rad)].map(v=>v.toFixed(2)).join(' ');
+}
+function arc(a,b,r){return 'M'+polar(a,r)+' A'+r+' '+r+' 0 '+(b-a>180?1:0)+' 1 '+polar(b,r)}
+function gauge(id,max,count,accent,caption,unit){
+  const box=el(id+'Gauge');
+  let parts='<svg viewBox="0 0 280 256" aria-hidden="true"><defs><radialGradient id="'+id+'Halo"><stop stop-color="'+accent+'" stop-opacity=".095"/><stop offset=".9" stop-color="'+accent+'" stop-opacity="0"/></radialGradient></defs>';
+  parts+='<circle cx="140" cy="140" r="135" fill="url(#'+id+'Halo)"/>';
+  const ring=arc(-130,130,126);
+  parts+='<path d="'+ring+'" fill="none" stroke="#2a384b" stroke-width="9" stroke-linecap="round"/>';
+  if(id==='rpm') parts+='<path d="'+arc(82,130,126)+'" fill="none" stroke="#f86574" stroke-width="9" stroke-linecap="round"/>';
+  parts+='<path id="'+id+'Ring" pathLength="100" fill="none" d="'+ring+'" stroke="'+accent+'" stroke-width="9" stroke-dasharray="0 100" stroke-linecap="round"/>';
+  for(let j=0;j<=count*5;j++){
+    const a=-130+260*j/(count*5), major=j%5===0;
+    parts+='<path d="M'+polar(a,114)+'L'+polar(a,major?103:109)+'" stroke="'+(major?'#b3c3d4':'#546478')+'" stroke-width="'+(major?1.9:1.2)+'"/>';
+    if(major){
+      const [x,y]=polar(a,88).split(' ');
+      parts+='<text x="'+x+'" y="'+(+y+4)+'">'+(j/5)*(id==='speed'?20:1)+(id==='rpm'&&j>0?'k':'')+'</text>';
+    }
+  }
+  parts+='<g class="needle" id="'+id+'Pin"><path d="M137 11L140 47 143 11z" fill="white"/><circle cx="140" cy="14" r="4" fill="white"/></g>';
+  parts+='<text x="140" y="150" class="figure" id="'+id+'Value"></text><text x="140" y="176" class="unit">'+unit+'</text><text x="140" y="231" class="caption">'+caption+'</text></svg>';
+  box.innerHTML=parts;
+  return value=>{
+    let fraction=Math.min(1,Math.max(0,value/max));
+    el(id+'Value').textContent=Math.round(value);
+    el(id+'Ring').setAttribute('stroke-dasharray',(100*fraction)+' 100');
+    el(id+'Pin').style.transform='rotate('+(-130+260*fraction)+'deg)';
+    box.setAttribute('aria-label',caption+' '+Math.round(value)+' '+unit);
+  }
+}
+const speedGauge=gauge('speed',240,12,'#3be6bd','Vitesse','km/h');
+const rpmGauge=gauge('rpm',9000,9,'#969fff','Régime','tr/min');
+
+/* Séparation entre véhicule virtuel et dernière trame reçue. */
+const itineraries={
+  mix:{name:'Circuit mixte',km:2.4,pace:'Variations de 60 à 120 km/h',target(t){
+    t=Math.max(0,t-13);return 89+21*Math.cos(t*.36)+7*Math.sin(t*.74);
+  }},
+  city:{name:'Ville',km:1.2,pace:'Arrêts réguliers et reprises',target(t){
+    const s=t%36;return s<10?46:s<18?28:s<24?0:s<32?50:22;
+  }},
+  highway:{name:'Autoroute',km:4.8,pace:'Croisière de 105 à 130 km/h',target:t=>117.5+12.5*Math.sin(t*.16)},
+  hills:{name:'Montagne',km:1.8,pace:'Virages et freinages fréquents',target:t=>54+21*Math.sin(t*.51)+8*Math.cos(t*.84)}
+};
+const networks={
+  normal:{label:'Stable',interval:.2,lag:0,loss:0},
+  eco:{label:'Économique',interval:1,lag:0,loss:0},
+  rough:{label:'Perturbée',interval:.2,lag:.4,loss:4}
+};
+class VirtualLink {
+  constructor(external=false){
+    this.engine=external?null:new DashboardSim();
+    this.records=[];
+    this.logs=[];
+    this.queue=[];
+    this.online=true;
+    this.demo=false;
+    this.elapsed=0;
+    this.seq=0;
+    this.segment=0;
+    this.total=0;
+    this.phase=0;
+    this.network='normal';this.pending=[];this.probes=0;this.lost=0;
+    this.cruise=0;
+    if(external)return;
+    this.initTrip('mix');
+    this.log('link','Liaison simulée établie');
+    this.publish();
+  }
+  initTrip(id){
+    this.route=id;
+    this.base=this.engine.distance;
+    this.duration=0;this.peak=0;this.used=0;this.phase=0;this.laps=0;
+  }
+  profile(key){
+    if(!Object.hasOwn(networks,key)||!this.online||this.engine.state==='SHUTDOWN')return;
+    this.dropPending();this.network=key;this.probes=0;
+    this.log('link','Liaison · '+networks[key].label);
+    this.publish();
+  }
+  dropPending(){
+    this.lost+=this.pending.length;
+    this.pending.length=0;
+  }
+  trip(){
+    const distance=this.engine.distance-this.base;
+    const average=this.duration?3600*distance/this.duration:0;
+    const consumption=distance>=.05?100*this.used/distance:0;
+    return {route:this.route,distance,average,consumption,duration:this.duration,peak:this.peak,used:this.used,
+      range:consumption?this.engine.fuel*.5/consumption*100:null,laps:this.laps};
+  }
+  log(type,message) {
+    this.logs.unshift({type,message,at:this.elapsed});
+    if(this.logs.length>200)this.logs.pop();
+  }
+  send(command,value) {
+    if(this.online&&this.engine.state!=='SHUTDOWN') this.queue.push({command,value});
+  }
+  setOnline(connected){
+    if(this.online===connected||this.engine.state==='SHUTDOWN')return;
+    this.flush();
+    this.dropPending();
+    this.online=connected;
+    this.log('link',connected?'Liaison rétablie':'Liaison interrompue');
+    if(connected){ this.segment++; this.publish(); }
+  }
+  flush() {
+    for (const {command,value} of this.queue.splice(0)){
+      if(command==='ROUTE'){
+        if(!Object.hasOwn(itineraries,value))continue;
+        this.initTrip(value);
+        this.log('cmd','Départ · '+itineraries[value].name);
+      } else if(command==='CRUISE'){
+        if(this.engine.state!=='RUN'||!Number.isFinite(value))continue;
+        this.demo=false;this.engine.dispatch('HOLD');
+        this.cruise=value===0?0:Math.round(Math.min(130,Math.max(30,value)));
+        this.log('cmd',this.cruise?'Régulateur · '+this.cruise+' km/h':'Régulateur coupé');
+      } else if(command==='DEMO'){
+        if(this.engine.state!=='RUN')continue;
+        this.cruise=0;
+        this.demo=value;
+        this.phase=0;
+        this.engine.dispatch('HOLD');
+        this.log('cmd',value?'Démo activée':'Conduite manuelle');
+      } else if(command==='INPUT'){
+        this.engine.updateInputs(value);
+      } else {
+        if(['ACCEL','BRAKE','STOP','QUIT'].includes(command)){
+          if(this.demo||this.cruise)this.engine.dispatch('HOLD');
+          this.demo=false;this.cruise=0;
+        }
+        const previous=this.engine.state;
+        const s=this.engine.dispatch(command);
+        if(command==='ACCEL'||command==='BRAKE'){
+          this.log('cmd',s.demand===1?'Accélération':s.demand===-1?'Freinage':'Vitesse maintenue');
+        }
+        if(command==='ACK'&&previous==='FAULT'&&s.state==='RUN')this.log('cmd','Défaut acquitté');
+      }
+      if(this.engine.state!=='RUN'){this.demo=false;this.cruise=0}
+      this.publish(true);
+    }
+  }
+  tick(dt) {
+    this.flush();
+    if(this.engine.state==='SHUTDOWN')return;
+    if(!Number.isFinite(dt)||dt<0||dt>600)throw new RangeError('Durée incorrecte');
+    while(dt>1e-9){
+      const left=Math.max(.000001,this.lastSent+networks[this.network].interval-this.elapsed);
+      const step=Math.min(left,dt,.2);
+      this.move(step);dt-=step;
+    }
+  }
+  move(dt){
+    this.elapsed+=dt;
+    const running=this.engine.state==='RUN';
+    if((this.demo||this.cruise) && running){
+      this.phase+=dt;
+      const target=this.cruise||itineraries[this.route].target(this.phase);
+      const diff=target-this.engine.speed;
+      this.engine.demand=Math.max(-1,Math.min(1,diff/(dt*(diff>=0?100/11.96:18))));
+    }
+    const fuel=this.engine.fuel;
+    this.engine.step(dt);
+    if(running){
+      this.duration+=dt;this.peak=Math.max(this.peak,this.engine.speed);
+      this.used+=(fuel-this.engine.fuel)*.5;
+      this.laps=Math.floor((this.engine.distance-this.base)/itineraries[this.route].km);
+    }
+    if(this.engine.state!=='RUN'){this.demo=false;this.cruise=0}
+    while(this.pending.length&&this.pending[0].due<=this.elapsed+1e-9)this.receive(this.pending.shift());
+    if(this.elapsed-this.lastSent>=networks[this.network].interval-1e-8) this.publish();
+  }
+  publish(extra=false) {
+    if(!extra)this.lastSent=this.elapsed;
+    this.seq++;
+    if(!this.online){this.lost++;return}
+    const net=networks[this.network];
+    const direct=extra||!this.current||this.current.segment!==this.segment||this.current.network!==this.network;
+    if(!direct && net.loss && ++this.probes%net.loss===0){this.lost++;return}
+    const lag=direct?0:net.lag;
+    const frame={...this.engine.snapshot(),seq:this.seq,at:this.elapsed,segment:this.segment,demo:this.demo,
+      trip:this.trip(),cruise:this.cruise,network:this.network,due:this.elapsed+lag};
+    if(lag){this.pending.push(frame);return}
+    // Une commande prioritaire remplace les trames antérieures encore en transit.
+    this.dropPending();
+    this.receive(frame);
+  }
+  receive(frame){
+    frame.received=this.elapsed;
+    const prev=this.current;
+    if(prev && prev.trip.route===frame.trip.route && frame.trip.laps>prev.trip.laps)this.log('state','Tour '+frame.trip.laps+' terminé');
+    if(!prev || prev.state!==frame.state){
+      const names={INIT:'Initialisation',SPLASH:'Test des instruments',READY:'Véhicule prêt',RUN:'Moteur en marche',FAULT:'Défaut moteur',SHUTDOWN:'Simulation terminée',ERROR:'Erreur'};
+      this.log(frame.state==='FAULT'?'warn':'state',names[frame.state]+' · '+frame.state);
+    }
+    for(const key of Object.keys(VirtualLink.names)){
+      const active=frame.warnings[key];
+      if(prev && active!==prev.warnings[key])this.log(active?'warn':'state',(active?'':'Fin · ')+VirtualLink.names[key]);
+    }
+    if(prev && frame.inputs.direction!==prev.inputs.direction)this.log('cmd',frame.inputs.direction<-.5?'Clignotant gauche':frame.inputs.direction>.5?'Clignotant droit':'Clignotants éteints');
+    if(prev && frame.captured && !prev.captured)this.log('state','0–100 en '+frame.time0100.toFixed(2).replace('.',',')+' s');
+    this.current=frame;
+    this.total++;
+    this.records.push(frame);
+    while(this.records.length>1500||this.records[0].at<this.elapsed-120-1e-7)this.records.shift();
+  }
+  startDemo(){
+    this.tick(.02);
+    for(let n=0;n<13;n++)this.tick(.2);
+    this.send('START');this.send('DEMO',true);
+    for(let n=0;n<155;n++)this.tick(.2);
+  }
+}
+VirtualLink.names={temp:'Surchauffe',fuel:'Réserve carburant',door:'Porte ouverte',seatbelt:'Ceinture détachée',abs:'ABS désactivé',brakeLight:'Feu de frein HS',speed:'Excès de vitesse',battery:'Batterie faible',tyre:'Pneu sous-gonflé'};
+VirtualLink.routes=itineraries;
+VirtualLink.networks=networks;
+if(typeof module!=='undefined'&&module.exports)module.exports=VirtualLink;
+
+const nativeMode=document.body.dataset.source==='labview';
+class LabLink extends VirtualLink{
+  constructor(){
+    super(true);
+    this.online=true;this.ready=false;this.running=false;this.route='mix';
+    this.version='';this.since=performance.now();this.writing=false;this.reading=false;
+    this.onlineNote='Connexion à la passerelle…';this.session=0;
+    this.current=null;this.chronometer=null;this.network='LabVIEW';
+    this.log('link','Ouverture de la liaison LabVIEW');
+  }
+  tick(){this.elapsed=(performance.now()-this.since)/1000}
+  setOnline(enabled){
+    this.session++;this.online=enabled;this.ready=false;
+    this.onlineNote=enabled?'Synchronisation…':'Lecture suspendue. Le VI reste indépendant.';
+    this.log('link',this.onlineNote);
+    if(enabled)this.poll();
+  }
+  async request(url,method='GET'){
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),3000);
+    try{
+      const response=await fetch(url,{method,headers:{'X-Vector-IoT':'V60'},cache:'no-store',signal:controller.signal,redirect:'error'});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const result=await response.json();
+      if(!result.ok)throw Error(result.error||'Lecture refusée');
+      return result;
+    }finally{clearTimeout(timeout)}
+  }
+  resetTrip(id){
+    this.route=id;this.origin=null;
+    this.log('cmd','Nouveau trajet · '+itineraries[id].name);
+  }
+  accept(data){
+    const v=data.values;
+    if(data.source!=='LabVIEW'||!Number.isSafeInteger(data.seq)||!v||!v.inputs||!v.warnings||
+       !Number.isInteger(v.stateCode)||!DashboardSim.states[v.stateCode]||
+       ![v.speed,v.rpm,v.gear,v.fuel,v.temp,v.coolant,v.distance,v.time0100,v.inputs.tempSensor,v.inputs.direction].every(Number.isFinite))
+      throw Error('Trame LabVIEW incomplète');
+    if(data.seq===this.lastId)throw Error('Mesure non renouvelée');
+    this.tick();
+    const prev=this.current;
+    const restarted=prev&&(data.seq<this.lastId||v.distance+1e-5<prev.distance||(!this.running&&data.running));
+    this.version=data.version;this.lastId=data.seq;
+    if(!this.ready||restarted){
+      this.segment++;this.log('link','LabVIEW '+this.version+' · liaison active');
+    }
+    if(!this.origin||restarted){
+      this.origin={distance:v.distance,at:this.elapsed,peak:0};
+      this.chronometer=null;
+    }
+    if(v.time0100<=0)this.chronometer=null;
+    if(v.speed>=100&&v.time0100>0&&this.chronometer===null)this.chronometer=v.time0100;
+    const distance=Math.max(0,v.distance-this.origin.distance),duration=this.elapsed-this.origin.at;
+    this.origin.peak=Math.max(this.origin.peak,v.speed);
+    const trip={route:this.route,distance,duration,peak:this.origin.peak,average:duration?distance*3600/duration:0,
+      range:null,consumption:0,used:null,laps:Math.floor(distance/itineraries[this.route].km)};
+    const frame={...v,seq:++this.seq,nativeSeq:data.seq,at:this.elapsed,due:this.elapsed,segment:this.segment,
+      state:DashboardSim.states[v.stateCode],trip,demo:false,cruise:0,network:'LabVIEW',captured:this.chronometer!==null};
+    this.running=!!data.running;this.ready=true;
+    this.onlineNote=this.running?'':'VI arrêté. Relancez la flèche Exécuter dans LabVIEW.';
+    this.receive(frame);
+  }
+  async poll(){
+    if(!this.online||this.reading||this.writing||performance.now()<(this.next||0))return;
+    const ticket=this.session;
+    this.reading=true;
+    try{
+      const data=await this.request('/api/mesures');
+      if(this.session===ticket && this.online)this.accept(data);
+    }catch(err){
+      if(ticket===this.session){
+        if(this.ready)this.log('link','Réception interrompue');
+        this.ready=false;
+        this.onlineNote='Liaison indisponible · '+err.message+' · Vérifiez la console et le VI. Nouvelle tentative automatique.';
+        this.next=performance.now()+1100;
+      }
+    }finally{this.reading=false}
+  }
+  async write(patch){
+    if(!this.online||!this.ready||!this.running||this.writing)return;
+    this.writing=true;this.session++;this.writeError='';
+    render();
+    try{
+      for(const [name,x] of Object.entries(patch)){
+        if(!['direction','tempSensor','doorClosed','abs','seatbelt','brakeSwitch'].includes(name)||!Number.isFinite(+x))throw Error('Capteur non disponible');
+        await this.request('/api/capteur/'+name+'/'+Number(x),'POST');
+      }
+      this.log('cmd','Capteur relu dans le VI');
+    }catch(e){this.writeError='Écriture non confirmée · '+e.message;this.log('warn','Écriture non confirmée')}
+    finally{this.writing=false;await this.poll();render(true)}
+  }
+}
+
+let pointer=null;
+function plot(){
+  const chart=el('chart'),w=chart.clientWidth,h=chart.clientHeight;
+  if(!w||!h)return;
+  const seconds=Number(el('range').value);
+  const speed=el('showSpeed').getAttribute('aria-pressed')==='true';
+  const rpm=el('showRpm').getAttribute('aria-pressed')==='true';
+  const left=speed?42:10,right=w-(rpm?45:10),bottom=h-27,top=27;
+  const end=bus.current.at;
+  const frames=bus.records.filter(f=>f.at>=end-seconds-1e-6);
+  const vmax=frames.some(f=>f.speed>160)?240:160;
+  const rmax=frames.some(f=>f.rpm>8000)?10000:8000;
+  const x=f=>left+(right-left)*(1-(end-f.at)/seconds);
+  const y=(f,k)=>bottom-(bottom-top)*f[k]/(k==='speed'?vmax:rmax);
+  const text=(px,py,value,anchor='middle')=>'<text x="'+px+'" y="'+py+'" text-anchor="'+anchor+'">'+value+'</text>';
+  const line=(a,b,c,d,color='#273445')=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+color+'" stroke-dasharray="3 4"/>';
+  let svg='';
+  for(let j=0;j<=4;j++){
+    const py=bottom-j*(bottom-top)/4;
+    svg+=line(left,py,right,py);
+    if(speed)svg+=text(left-9,py+4,j*vmax/4,'end');
+    if(rpm)svg+=text(right+8,py+4,j*rmax/4,'start');
+  }
+  if(speed)svg+=text(0,12,'km/h','start');
+  if(rpm)svg+=text(w,12,'tr/min','end');
+  const ticks=w>480?6:3;
+  for(let j=0;j<=ticks;j++){
+    const px=left+(right-left)*j/ticks;
+    svg+=line(px,top,px,bottom);
+    svg+=text(px,h-4,j===ticks?'0 s':'−'+Math.round((ticks-j)*seconds/ticks)+' s',j===0?'start':j===ticks?'end':'middle');
+  }
+  const groups=[];
+  for(const f of frames){
+    if(!groups.length || groups.at(-1)[0].segment!==f.segment)groups.push([]);
+    groups.at(-1).push(f);
+  }
+  for (const [key,show,color] of [['speed',speed,'#3be6bd'],['rpm',rpm,'#969fff']]){
+    if(!show)continue;
+    svg+='<defs><linearGradient id="'+key+'Fill" x2="0" y2="1"><stop stop-color="'+color+'" stop-opacity=".17"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>';
+    for(const g of groups){
+      const path='M'+g.map(f=>x(f).toFixed(1)+' '+y(f,key).toFixed(1)).join('L');
+      svg+='<path d="'+path+'V'+bottom+'H'+x(g[0])+'Z" fill="url(#'+key+'Fill)"/>';
+      svg+='<path d="'+path+'" stroke="'+color+'" fill="none" stroke-width="2.2" stroke-linejoin="round"/>';
+    }
+    svg+='<circle cx="'+right+'" cy="'+y(bus.current,key)+'" r="3.5" fill="'+color+'"/>';
+  }
+  const tip=el('hover');
+  tip.hidden=true;
+  if(pointer!==null && pointer>=left && pointer<=right){
+    const f=frames.reduce((a,b)=>Math.abs(x(a)-pointer)<Math.abs(x(b)-pointer)?a:b);
+    if(Math.abs(x(f)-pointer)<Math.max(6,(right-left)*.2/seconds)){
+      svg+=line(x(f),top,x(f),bottom,'#9eaabb');
+      tip.hidden=false;
+      tip.innerHTML=time(f.at)+'<br>'+(speed?fmt(f.speed,1)+' km/h<br>':'')+(rpm?Math.round(f.rpm)+' tr/min':'');
+      tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(f)+9))+'px';
+    }
+  }
+  chart.innerHTML=svg;
+}
+for(const id of ['showSpeed','showRpm'])el(id).onclick=()=>{
+  const next=el(id).getAttribute('aria-pressed')!=='true';
+  pressed(id,next);
+  if(!next)pressed(id==='showSpeed'?'showRpm':'showSpeed',true);
+  plot();
+};
+el('range').onchange=plot;
+el('chart').onpointermove=e=>{pointer=e.clientX-el('chart').getBoundingClientRect().left;plot()};
+el('chart').onpointerleave=()=>{pointer=null;plot()};
+
+let editing=false,showMap=true,previousPath='',reviewFrames=[],playAt=0,playTimer=null;
+const escapeText=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const locked=()=>!bus.online||!bus.current||bus.current.state==='SHUTDOWN'||(nativeMode&&(!bus.ready||!bus.running||bus.writing));
+const roads={
+ mix:'M171 314L171 252 131 164Q124 144 143 136L283 73Q320 57 360 69L604 153Q670 182 614 219L540 273Q528 280 507 280L171 314Z',
+ city:'M171 314L171 251 118 135 220 89 248 151 310 125 339 188 271 219 297 275 258 306Z',
+ highway:'M76 296L260 279C351 271 401 263 468 226L643 115Q709 67 615 57L441 52Q411 52 395 72L360 119Q342 144 307 146Q271 148 237 174L76 276Q60 292 76 296Z',
+ hills:'M383 297L467 274Q544 244 552 215T604 184Q668 191 672 141T614 105L509 141Q457 168 475 188T420 228Q324 247 355 215T307 176Q265 174 285 213L327 292Q340 317 383 297Z'
+};
+const checks=[
+ ['temp','Moteur','tempSensor',115,85,150,75,220,68],
+ ['door','Portière','doorClosed',false,true,137,166,158,176],
+ ['seatbelt','Ceinture','seatbelt',false,true,134,223,198,207],
+ ['abs','ABS','abs',false,true,127,281,154,262],
+ ['brakeLight','Feu de frein','brakeSwitch',false,true,314,318,254,313],
+ ['fuel','Réservoir','fuel',8,74,311,231,262,247],
+ ['tyre','Pneu AV','pressure',1.5,2.4,311,110,287,96],
+ ['battery','Batterie','voltage',11.3,13.8,311,46,248,79]
+];
+function val(f,key){
+ const i=f.inputs;
+ return {temp:fmt(f.temp,1)+' °C',door:i.doorClosed?'Fermée':'Ouverte',seatbelt:i.seatbelt?'Attachée':'Détachée',
+    abs:i.abs?'Actif':'Inactif',brakeLight:i.brakeSwitch?'Contact actif':'Contact coupé',fuel:fmt(f.fuel,1)+' %',
+    tyre:typeof i.pressure==='number'?fmt(i.pressure,1)+' bar':'',battery:typeof i.voltage==='number'?fmt(i.voltage,1)+' V':''}[key]
+}
+function clockSpan(s){return [Math.floor(s/3600),Math.floor(s/60)%60,Math.floor(s)%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function nativeStatus(){
+  const stale=!bus.ready||!bus.online||!bus.running;
+  el('sourceName').textContent=bus.ready?'LabVIEW '+bus.version:'LabVIEW · en attente';
+  el('linkLabel').textContent=!bus.online?'Lecture suspendue':bus.ready?(bus.running?'VI connecté':'VI arrêté'):'VI indisponible';
+  el('link').title='Suspendre ou reprendre la lecture du VI';
+  el('link').disabled=!!bus.writing;
+  pressed('link',bus.online);
+  el('labStatus').hidden=!stale&&!bus.writeError;
+  el('labStatus').textContent=(bus.onlineNote||bus.writeError||'')+(stale&&bus.current?' · Dernière lecture '+time(bus.current.at):'');
+  el('nativeVersion').textContent=bus.ready?'LabVIEW '+bus.version+' · Main_60_Connecte.vi · '+bus.total+' lectures reçues.':bus.onlineNote;
+  document.body.classList.toggle('waiting',!bus.current);
+  document.body.classList.toggle('noSignal',stale);
+  el('connectTitle').textContent=bus.ready?'VI relié':'Connexion';
+  el('brakeSwitch').disabled=locked();
+  el('reset').disabled=!!bus.writing;
+}
+function initCockpit(){
+  el('connect').onclick=()=>el('connection').showModal();
+  el('mini').onclick=()=>{showMap=true;render(true)};
+  el('curves').onclick=()=>{showMap=false;render(true)};
+  el('expand').onclick=()=>switchPage('trip');
+  el('clearTrip').onclick=()=>send('ROUTE',bus.current.trip.route);
+  el('network').onchange=()=>{bus.profile(el('network').value);render(true)};
+  el('autodrive').onclick=()=>send('DEMO',!bus.demo);
+  el('regulate').onclick=()=>send('CRUISE',bus.cruise?0:+el('target').value);
+  el('target').oninput=()=>{
+    const v=Number(el('target').value);
+    el('setpoint').textContent=v+' km/h';el('target').style.setProperty('--level',(v-30)+'%');
+  };
+  el('target').oninput();el('target').onchange=()=>{if(bus.cruise)send('CRUISE',+el('target').value)};
+  el('routes').innerHTML=Object.entries(itineraries).map(([key,r])=>'<button data-id="'+key+'"><b>'+r.name+'</b><small>'+fmt(r.km,1)+' km</small></button>').join('');
+  for(const btn of el('routes').children)btn.onclick=()=>send('ROUTE',btn.dataset.id);
+  if(nativeMode){
+    el('sensor').max=120;el('inputTitle').textContent='Entrées LabVIEW';
+    document.querySelector('footer').textContent='VECTOR IoT · Acquisition LabVIEW · Véhicule simulé';
+    el('resetText').textContent='Reconnecter';
+    el('dataSource').textContent='Lecture du VI Main_60_Connecte.vi sur ce PC. La passerelle interroge les indicateurs LabVIEW via ActiveX. Le navigateur demande une lecture toutes les 200 ms.';
+    el('diagSource').textContent='Les tests écrivent dans les entrées du VI. Utilisez ACK sur la face avant une fois la cause du défaut corrigée.';
+    el('diagSource').parentNode.querySelector('h2').textContent='Capteurs du VI';
+    el('repair').hidden=true;
+    el('reset').title='Relancer la lecture sans réinitialiser LabVIEW';
+    el('linkLabel').textContent='Connexion au VI';
+    el('data').querySelector('h2').innerHTML=icon('plug')+'Passerelle LabVIEW';
+  }
+  const shown=checks.filter(([key])=>!nativeMode||!['battery','tyre'].includes(key));
+  el('sensorPins').innerHTML=shown.map(([key,name,,,,x,y,a,b])=>'<g id="pin-'+key+'"><path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="currentColor" stroke-width="1.5"/><circle cx="'+a+'" cy="'+b+'" r="6" fill="currentColor" stroke="#101e28" stroke-width="2"/><text x="'+(x+(x<220?-6:6))+'" y="'+(y+5)+'" text-anchor="'+(x<220?'end':'start')+'" fill="currentColor">'+name+'</text></g>').join('');
+  el('checks').innerHTML=shown.map(([key,name])=>'<div class="check" id="check-'+key+'"><span><b></b>'+name+'</span><strong></strong><button></button></div>').join('');
+  for(const [key,name,prop,fail,pass] of shown){
+    const btn=el('check-'+key).querySelector('button');
+    if(nativeMode&&key==='fuel'){btn.hidden=true;continue}
+    btn.onclick=()=>send('INPUT',{[prop]:triggered(bus.current,key)?pass:fail});
+  }
+  el('repair').onclick=()=>{
+    const patch={};
+    for(const [key,,field,,ok] of checks)if(triggered(bus.current,key))patch[field]=ok;
+    if(Object.keys(patch).length)send('INPUT',patch);
+  };
+  el('diagAck').onclick=()=>send('ACK');
+  el('review').onclick=()=>{stopPlay();reviewFrames=bus.records.slice();el('seek').max=reviewFrames.length-1;review(0);el('replay').showModal()};
+  el('seek').oninput=()=>{stopPlay();review(+el('seek').value)};
+  el('replay').onclose=stopPlay;
+  el('play').onclick=()=>{
+    if(playTimer!==null){stopPlay();return}
+    if(playAt===reviewFrames.length-1)review(0);
+    el('play').textContent='Pause';
+    let cursor=reviewFrames[playAt].at,prev=performance.now();
+    playTimer=setInterval(()=>{
+      const now=performance.now();cursor+=(now-prev)/1000*Number(el('pace').value);prev=now;
+      while(playAt<reviewFrames.length-1&&reviewFrames[playAt+1].at<=cursor)playAt++;
+      review(playAt);
+      if(playAt===reviewFrames.length-1)stopPlay();
+    },80);
+  };
+}
+function stopPlay(){clearInterval(playTimer);playTimer=null;el('play').textContent='Lire'}
+function review(index){
+  playAt=index;const f=reviewFrames[index],end=reviewFrames.length-1;
+  el('seek').value=index;el('seek').style.setProperty('--level',100*index/Math.max(1,end)+'%');
+  el('elapsed').textContent=time(f.at)+' · '+(index+1)+' / '+(end+1);
+  const alerts=Object.keys(VirtualLink.names).filter(k=>f.warnings[k]).map(k=>VirtualLink.names[k]);
+  el('replayFrame').innerHTML='<b>'+f.state+' · '+fmt(f.speed,1)+' km/h</b><br>'+fmt(f.rpm)+' tr/min · '+fmt(f.temp,1)+' °C · '+fmt(f.distance,2)+' km<br><span class="warn">'+(alerts.join(' · ')||'Aucune alerte')+'</span>';
+}
+function drawMap(f){
+  const t=f.trip,r=itineraries[t.route],map=el('roadMap'),place=el(page==='home'?'smallMap':'bigMap');
+  if(map.parentNode!==place)place.appendChild(map);
+  const path=el('track');
+  if(previousPath!==t.route){
+    previousPath=t.route;
+    path.setAttribute('d',roads[t.route]);el('passed').setAttribute('d',roads[t.route]);
+    const start=path.getPointAtLength(0);
+    el('startPin').setAttribute('transform','translate('+start.x+' '+start.y+')');
+  }
+  const fraction=(t.distance%r.km)/r.km,length=path.getTotalLength(),pos=path.getPointAtLength(length*fraction);
+  const next=path.getPointAtLength((length*fraction+2)%length);
+  const angle=Math.atan2(next.y-pos.y,next.x-pos.x)*180/Math.PI;
+  el('pin').setAttribute('transform','translate('+pos.x+' '+pos.y+') rotate('+angle+')');
+  el('passed').setAttribute('stroke-dasharray',100*fraction+' 100');
+  el('summary').innerHTML='<strong>'+r.name+'</strong><span>Tour '+(t.laps+1)+' · '+fmt(fraction*100)+' %</span><div class="bar"><b style="width:'+fraction*100+'%"></b></div><span>'+fmt(t.distance,2)+' km · '+clockSpan(t.duration)+'</span><small>Parcours fictif</small>';
+  if(page!=='trip')return;
+  el('routeTitle').textContent=r.name;el('routeMode').textContent=nativeMode?'LabVIEW':f.demo?'Démo':f.cruise?'Régulateur':'Manuel';
+  el('progressTitle').textContent='Tour '+(t.laps+1)+' · '+fmt(fraction*r.km,2)+' / '+fmt(r.km,1)+' km';
+  el('routeBar').style.width=fraction*100+'%';
+  el('tripStats').innerHTML=[['Vitesse',fmt(f.speed)+' km/h'],['Durée',clockSpan(t.duration)],['Moyenne',fmt(t.average)+' km/h'],['Maximum',fmt(t.peak)+' km/h']].map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
+  for(const btn of el('routes').children){
+    btn.setAttribute('aria-pressed',String(btn.dataset.id===t.route));btn.disabled=locked()||btn.dataset.id===t.route;
+  }
+  el('routeInfo').textContent=nativeMode?'La position utilise la distance du VI. Changer de carte redémarre le suivi local et laisse le VI intact.':r.pace+' en démo. Changer de circuit remet les statistiques du trajet à zéro.';
+  el('autodrive').disabled=el('regulate').disabled=el('target').disabled=locked()||f.state!=='RUN';
+  el('clearTrip').disabled=locked();
+  el('autodrive').textContent=f.demo?'Passer en manuel':'Activer la démo';
+  el('regulate').textContent=f.cruise?'Désactiver le régulateur':'Activer le régulateur';
+  el('tripNotes').innerHTML='<span>Distance du trajet <b>'+fmt(t.distance,2)+' km</b></span>'+(nativeMode?'<span>Compteur du VI <b>'+fmt(f.distance,2)+' km</b></span>':'<span>Conso. moyenne <b>'+(t.consumption?fmt(t.consumption,1)+' L/100 km':'—')+'</b></span><span>Autonomie estimée <b>'+(t.range===null?'—':fmt(t.range)+' km')+'</b></span><small>Réservoir virtuel de 50 L · calcul après 50 m</small>');
+}
+function triggered(f,key){
+  if(key==='temp')return f.inputs.tempSensor>=110||f.warnings.temp;
+  if(key==='brakeLight')return !f.inputs.brakeSwitch;
+  if(key==='door')return !f.inputs.doorClosed;
+  if(key==='seatbelt')return !f.inputs.seatbelt;
+  return f.warnings[key]
+}
+function extras(f){
+  const alerts=Object.keys(VirtualLink.names).filter(k=>f.warnings[k]).map(k=>VirtualLink.names[k]);
+  el('count').hidden=alerts.length===0;el('count').textContent=alerts.length;
+  if(page==='home'){
+    el('compact').hidden=el('expand').hidden=!showMap;
+    el('plot').hidden=el('chartLegend').hidden=showMap;
+    pressed('mini',showMap);pressed('curves',!showMap);
+  }
+  if(page==='trip'||(page==='home'&&showMap))drawMap(f);
+  if(page!=='diag')return;
+  let problems=0,repairable=0;
+  for(const [key,name] of checks){
+    const row=el('check-'+key);if(!row)continue;
+    const issue=triggered(f,key);
+    if(issue){problems++;if(!nativeMode||key!=='fuel')repairable++}
+    el('pin-'+key).classList.toggle('issue',issue);
+    row.classList.toggle('issue',issue);
+    row.querySelector('strong').textContent=val(f,key);
+    const button=row.querySelector('button');
+    button.disabled=locked();button.textContent=issue?'Corriger':'Tester';
+    button.setAttribute('aria-label',button.textContent+' · '+name);
+  }
+  el('diagState').textContent=f.state;el('diagState').classList.toggle('alarm',f.state==='FAULT');
+  el('diagTotal').textContent=problems?problems+' à vérifier':'Aucun défaut détecté';
+  el('diagTotal').classList.toggle('alarm',problems>0);
+  el('diagHelp').textContent=f.state==='FAULT'?'Corrigez la température ou le niveau de carburant, puis acquittez le défaut.':alerts.length?alerts.join(' · '):'Aucun voyant d’alerte actif sur le tableau de bord.';
+  el('repair').disabled=locked()||!repairable;
+  el('diagAck').disabled=locked()||f.state!=='FAULT'||f.temp>=110||f.fuel<=0;
+  el('why').textContent=labels[f.state];
+  el('steps').innerHTML=DashboardSim.states.map((s,i)=>'<b class="'+(s===f.state?'active':'')+'">'+i+' · '+s+'</b>').join('');
+}
+
+
+
+const fmt=(v,n=0)=>v.toFixed(n).replace('.',',');
+const pressed=(id,flag)=>el(id).setAttribute('aria-pressed',String(flag));
+const timeFormat=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+let bus=nativeMode?new LabLink():new VirtualLink(),page='home',epoch=Date.now(),lastEvent,copyTimer;
+if(!nativeMode)bus.startDemo();
+epoch-=bus.elapsed*1000;
+const time=t=>timeFormat.format(new Date(epoch+t*1000));
+const stamp=f=>new Date(epoch+f.at*1000).toISOString();
+const labels={INIT:'Initialisation',SPLASH:'Test en cours',READY:'Prêt',RUN:'En marche',FAULT:'Défaut moteur',SHUTDOWN:'Arrêté',ERROR:'Erreur'};
+function events(force=false){
+  if(!force&&lastEvent===bus.logs[0])return;
+  lastEvent=bus.logs[0];
+  const icons={state:'check',cmd:'sliders',link:'wifi',warn:'warning'};
+  const row=e=>'<li class="event" data-type="'+e.type+'">'+icon(icons[e.type])+'<span>'+escapeText(e.message)+'</span><time>'+time(e.at)+'</time></li>';
+  el('brief').innerHTML=bus.logs.slice(0,4).map(row).join('');
+  if(page==='log'){
+    const type=el('filter').value;
+    el('journal').innerHTML=bus.logs.filter(e=>type==='all'||e.type===type).map(row).join('')||'<li class="muted">Aucun événement pour ce filtre.</li>';
+  }
+}
+function metric(id,value,unit){el(id).innerHTML=value+' <small>'+unit+'</small>'}
+function range(id,value,unit){
+  const control=el(id);
+  control.value=value;
+  control.style.setProperty('--level',value*100/control.max+'%');
+  el(id==='sensor'?'sensorVal':'fuelValue').textContent=value+' '+unit;
+  control.setAttribute('aria-valuetext',value+' '+unit);
+}
+function drive(f){
+  const fault=f.state==='FAULT',run=f.state==='RUN';
+  const w=f.warnings;
+  speedGauge(f.speed); rpmGauge(f.rpm);
+  el('state').textContent=f.state;
+  el('state').dataset.mode=f.state;
+  el('description').textContent=f.cruise?'Régulé à '+f.cruise+' km/h':labels[f.state];
+  el('gear').textContent=f.gear||'N';
+  metric('fuel',fmt(f.fuel),'%');metric('temp',fmt(f.temp,Number.isInteger(f.temp)?0:1),'°C');
+  metric('distance',fmt(f.distance,2),'km');
+  metric('chrono',f.captured||f.time0100?fmt(f.time0100,2):'—','s');
+  el('fuelBar').style.width=f.fuel+'%';el('tempBar').style.width=f.temp/1.4+'%';
+  el('fuelBar').style.background=w.fuel?'var(--amber)':'';
+  el('tempBar').style.background=w.temp?'var(--red)':'';
+  const warnings=Object.keys(VirtualLink.names).filter(k=>w[k]).map(k=>VirtualLink.names[k]);
+  if(fault&&!warnings.length)warnings.push('Acquittement requis');
+  const health=warnings.length?'<span class="warn">'+icon('warning')+warnings.join(' · ')+'</span>':'<span>'+icon('check')+'Aucune alerte</span>';
+  if(el('health').dataset.msg!==health){el('health').dataset.msg=health;el('health').innerHTML=health}
+  const ended=f.state==='SHUTDOWN';
+  el('drive').disabled=locked();
+  el('demo').disabled=!bus.online||!run;
+  el('demo').checked=f.demo;
+  el('power').classList.toggle('on',run||fault);
+  el('powerLabel').textContent=ended?'Simulation terminée':run||fault?'Arrêter le moteur':f.state==='READY'?'Démarrer le moteur':'Initialisation…';
+  el('power').disabled=!(run||fault||f.state==='READY');
+  el('accel').disabled=el('brake').disabled=!run;
+  pressed('accel',!f.demo&&f.demand===1);
+  pressed('brake',!f.demo&&f.demand===-1);
+  el('fault').hidden=!fault;
+  el('ack').disabled=w.temp||f.fuel<=0;
+  el('faultText').textContent=[w.temp?'Baissez la température sous 110 °C.':'',f.fuel<=0?'Remplissez le réservoir dans les réglages.':'',!el('ack').disabled?'Défaut corrigé. Vous pouvez reprendre la conduite.':''].filter(Boolean).join(' ');
+  for(const id of ['seatbelt','doorClosed','abs','brakeSwitch'])el(id).checked=f.inputs[id];
+  if(!editing)range('sensor',f.inputs.tempSensor,'°C');
+  el('sensorVal').classList.toggle('warn',w.temp);
+  for(const side of ['left','right']){
+    const on=side==='left'?f.inputs.direction<-.5:f.inputs.direction>.5;
+    pressed(side,on);
+    el(side).disabled=locked();
+    el('lamp'+side[0].toUpperCase()).classList.toggle('blink',on&&bus.online&&!ended);
+  }
+  document.querySelector('.vehicle').classList.toggle('braking',f.demand<0&&!w.brakeLight);
+}
+function packet(f){
+  return {source:nativeMode?'LabVIEW 2015 - Main_60_Connecte.vi':'Simulation navigateur',vehicule_simule:true,sequence:f.nativeSeq||f.seq,horodatage:stamp(f),etat:f.state,code:f.stateCode,
+    vitesse_kmh:+f.speed.toFixed(2),regime_tr_min:Math.round(f.rpm),rapport:f.gear,
+    moteur_C:f.temp,liquide_C:f.coolant,carburant_pct:+f.fuel.toFixed(2),distance_km:+f.distance.toFixed(3),
+    temps_0_100_s:f.captured?+f.time0100.toFixed(2):null,parcours:itineraries[f.trip.route].name,
+    profil:f.network,capteur_C:f.inputs.tempSensor,ceinture:f.inputs.seatbelt,porte_fermee:f.inputs.doorClosed,abs:f.inputs.abs,contact_feu:f.inputs.brakeSwitch,
+    ...(nativeMode?{}:{batterie_V:f.inputs.voltage,pneu_bar:f.inputs.pressure,retard_ms:Math.round((f.received-f.at)*1000)}),
+    alertes:Object.keys(VirtualLink.names).filter(k=>f.warnings[k]).map(k=>VirtualLink.names[k]),
+    clignotant:f.inputs.direction<-.5?'gauche':f.inputs.direction>.5?'droite':'aucun'};
+}
+function telemetry(f){
+  el('connected').textContent=f.state==='SHUTDOWN'?'Session terminée':bus.online?'En ligne · simulé':'Liaison coupée';
+  el('connected').classList.toggle('alarm',!bus.online);
+  if(nativeMode){
+    el('connected').textContent=!bus.ready?'Hors ligne':bus.running?'VI actif':'VI arrêté';
+    el('connected').classList.toggle('alarm',!bus.ready||!bus.running);
+  }
+  const stats=nativeMode?[['Source','LabVIEW '+bus.version],['Passerelle','ActiveX · HTTP local'],['N° de lecture',f.nativeSeq],['Trames reçues',bus.total]]:
+    [['Cadence cible',1/networks[bus.network].interval+' Hz + événements'],['Trames reçues',bus.total],['Perdues ou remplacées',bus.lost],['En transit',bus.pending.length],['Délai simulé',Math.round((f.received-f.at)*1000)+' ms']];
+  el('stats').innerHTML=stats.concat([['Dernière réception',time(f.received)],['Liquide de refroidissement',fmt(f.coolant,1)+' °C']]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+escapeText(v)+'</dd>').join('');
+  el('network').disabled=locked();
+  el('review').disabled=bus.records.length<2;
+  el('states').innerHTML=DashboardSim.states.map(s=>'<b class="'+(s===f.state?'current':'')+'">'+s+'</b>').join('');
+  el('json').textContent=JSON.stringify(packet(f),null,2);
+  el('rows').innerHTML=bus.records.slice(-10).reverse().map(s=>'<tr>'+[s.nativeSeq||s.seq,time(s.at),s.state,fmt(s.speed,1),fmt(s.rpm),s.gear||'N',fmt(s.temp,1),fmt(s.coolant,1),fmt(s.fuel,1)+' %',fmt(s.distance,3)+' km'].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+function render(force=false){
+  el('clock').textContent=timeFormat.format(new Date());
+  if(nativeMode){
+    nativeStatus();
+    if(!bus.current)return;
+  }
+  const ended=bus.current.state==='SHUTDOWN';
+  if(!nativeMode){
+  el('stale').hidden=bus.online&&!ended;
+  el('restore').hidden=ended;
+  el('link').disabled=ended;
+  if(ended)el('staleMsg').textContent='Simulation terminée. Cliquez sur Réinitialiser pour recommencer.';
+  if(!bus.online)el('staleMsg').textContent='Liaison coupée · mesures figées depuis '+Math.floor(bus.elapsed-bus.current.at)+' s. Le véhicule continue sa simulation.';
+  el('linkLabel').textContent=ended?'Session terminée':bus.online?'Liaison simulée':'Liaison coupée';
+  pressed('link',bus.online&&!ended);
+  }
+  events(force);
+  extras(bus.current);
+  if(page==='home'){drive(bus.current);plot()}
+  if(page==='data')telemetry(bus.current);
+}
+function send(cmd,value){
+  if(nativeMode){
+    if(cmd==='INPUT')return bus.write(value);
+    if(cmd==='ROUTE')bus.resetTrip(value);
+    return;
+  }
+  bus.send(cmd,value);bus.flush();render()
+}
+function switchPage(name){
+  page=name;
+  document.querySelectorAll('[data-page]').forEach(b=>{
+    const active=b.dataset.page===name;
+    if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    el(b.dataset.page).hidden=!active;
+  });
+  el('title').textContent={home:'Tableau de bord',trip:'Suivi du trajet',diag:'Diagnostic',data:'Télémétrie',log:'Événements'}[name];
+  window.scrollTo(0,0);
+  render(true);
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));
+el('all').onclick=()=>switchPage('log');
+el('filter').onchange=()=>events(true);
+el('help').onclick=()=>el('guide').showModal();
+el('quit').onclick=()=>send('QUIT');
+el('advanced').onclick=()=>{range('fuelSlider',Math.round(bus.current.fuel),'%');el('options').showModal()};
+el('link').onclick=el('restore').onclick=()=>{bus.setOnline(!bus.online);render(true)};
+el('power').onclick=()=>send(bus.current.state==='READY'?'START':'STOP');
+for(const b of ['accel','brake','ack'])el(b).onclick=()=>send(b.toUpperCase());
+for(const b of ['seatbelt','doorClosed','abs','brakeSwitch'])el(b).onchange=()=>send('INPUT',{[b]:el(b).checked});
+el('demo').onchange=()=>send('DEMO',el('demo').checked);
+el('sensor').oninput=()=>{
+  if(nativeMode){editing=true;range('sensor',+el('sensor').value,'°C')}
+  else send('INPUT',{tempSensor:+el('sensor').value});
+};
+el('sensor').onchange=()=>{editing=false;if(nativeMode)send('INPUT',{tempSensor:+el('sensor').value})};
+el('fuelSlider').oninput=()=>{
+  const fuel=+el('fuelSlider').value;
+  range('fuelSlider',fuel,'%');send('INPUT',{fuel});
+};
+el('left').onclick=()=>send('INPUT',{direction:bus.current.inputs.direction<-.5?0:-1});
+el('right').onclick=()=>send('INPUT',{direction:bus.current.inputs.direction>.5?0:1});
+el('reset').onclick=()=>{
+  if(nativeMode){bus.next=0;bus.setOnline(true);render();return}
+  bus=new VirtualLink();epoch=Date.now();el('filter').value='all';pointer=null;
+  el('network').value='normal';el('target').value=90;el('target').oninput();
+  el('range').value='30';pressed('showSpeed',true);pressed('showRpm',true);switchPage('home');
+};
+el('csv').onclick=()=>{
+  const keys=Object.keys(packet(bus.current));
+  const csv=[keys.join(';'),...bus.records.map(f=>Object.values(packet(f)).map(v=>typeof v==='number'?String(v).replace('.',','):Array.isArray(v)?v.join(' | '):v??'').join(';'))].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+  a.download=nativeMode?'Vector_IoT_LabVIEW.csv':'Vector_IoT_simulation.csv';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+el('copy').onclick=async()=>{
+  const value=el('json').textContent;
+  let success=false;
+  try{await navigator.clipboard.writeText(value);success=true}catch{
+    const tmp=document.createElement('textarea');tmp.value=value;document.body.append(tmp);tmp.select();
+    try{success=document.execCommand('copy')}catch{}tmp.remove();
+  }
+  if(!success)window.prompt('Copiez cette trame avec Ctrl+C.',value);
+  clearTimeout(copyTimer);
+  el('copy').textContent=success?'Trame copiée':'Copier le JSON';
+  copyTimer=setTimeout(()=>el('copy').textContent='Copier le JSON',1900);
+};
+new ResizeObserver(()=>{if(page==='home')plot()}).observe(el('plot'));
+let previous=performance.now(),refresh=previous;
+initCockpit();
+if(nativeMode){bus.poll();setInterval(()=>bus.poll(),200)}
+render(true);
+setInterval(()=>{
+  const now=performance.now(),dt=Math.min(.5,(now-previous)/1000);
+  previous=now;
+  bus.tick(dt);
+  if(now-refresh>=190){render();refresh=now}
+},40);
+
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+VECTOR IoT 60  |  LABVIEW 2015
+
+Démarrage avec LabVIEW
+1. Ouvrez Connecter_LabVIEW.exe dans ce dossier. Gardez la console ouverte.
+   Le lanceur ouvre LabVIEW, le VI Main_60_Connecte.vi et une page du navigateur.
+   Si nécessaire, ouvrez l'adresse http://127.0.0.1 affichée avec son numéro de port.
+   Utilisez cette page pour la session en cours. Le port change au prochain lancement.
+2. Vérifiez la mention « VI connecté ». Agrandissez la face avant du VI.
+   Réglez la température à 85 °C et activez la ceinture et la portière fermée.
+3. Dans LabVIEW, cliquez sur DÉMARRER puis ACCÉLÉRER.
+   Vérifiez la vitesse, le régime et le rapport dans le navigateur.
+4. Dans Diagnostic, testez le moteur. À 115 °C le VI passe en FAULT.
+   Cliquez sur Corriger pour rétablir 85 °C, puis sur ACK dans LabVIEW.
+5. Pour terminer, cliquez sur ARRÊTER puis QUITTER dans le VI.
+   Fermez la console de la passerelle avec Ctrl+C et fermez la page.
+   Pour relancer un VI arrêté dont la console est restée ouverte, utilisez Exécuter.
+
+Fonctionnement
+La passerelle locale 32 bits lit les indicateurs du VI via ActiveX et fournit
+les données au navigateur par HTTP sur 127.0.0.1. Les mesures viennent du modèle
+automobile exécuté par LabVIEW. Aucun capteur physique ou service cloud n'est requis.
+La page demande une lecture toutes les 200 ms. Les indicateurs sont lus successivement.
+Ce rythme dépend de la charge du PC. Le chronomètre du VI est un temps simulé.
+
+Six entrées sont modifiables depuis la page connectée. Ce sont la température,
+la direction (flèches gauche et droite), la portière, la ceinture, l'ABS et le contact
+du feu de frein. Chaque écriture est suivie d'une relecture du contrôle.
+Les boutons DÉMARRER, ARRÊTER, ACCÉLÉRER, FREINER, ACK et QUITTER restent sur le VI.
+Leurs événements sont traités par la boucle productrice puis par la machine à états.
+L'état ERROR reste réservé. La face avant et le diagramme conservent ceux de la V58.
+La V60 adapte les noms des types des commandes et indicateurs pour l'accès ActiveX.
+
+Le compteur kilométrique provient du VI. Dans Trajet, la distance est relative au
+début du suivi. La carte fictive projette cette distance sur le parcours choisi.
+La carte ne relève aucune position GPS. Changer de carte remet les statistiques
+locales du trajet à zéro. La télémétrie propose JSON, relecture et export CSV.
+Suspendre la lecture ne met pas le VI en pause. Les mesures se figent en cas de
+coupure. L'historique de la page est en mémoire. Exportez avant de l'actualiser.
+
+Démo autonome
+Ouvrez index.html pour simuler sans LabVIEW. La démo propose un régulateur,
+quatre profils de conduite, une batterie et un pneu simulés, trois profils de
+liaison et la conduite par boutons. Ces fonctions de simulation ne pilotent pas le VI.
+
+Fichiers et dépannage
+• LabVIEW\Dashboard60_IoT.lvproj ouvre les sources avec LabVIEW 2015.
+  Pour tester la connexion, utilisez le lanceur directement, hors du projet ouvert.
+• Etat_LabVIEW.txt contient le dernier état de la passerelle, son adresse et ses compteurs.
+• Si une autre copie de Main_60_Connecte.vi est ouverte, sauvegardez vos modifications
+  et fermez cette copie avant de relancer. Gardez les fichiers et sous-dossiers ensemble.
+• Passerelle.cs est la source de l'exécutable .NET Framework x86. Pour la recompiler,
+  importer resource\labview.tlb de LabVIEW 2015 avec TlbImp.exe sous le nom NI_LV.dll
+  et l'espace de noms LVProbe. Compiler avec csc.exe /platform:x86 /link:NI_LV.dll
+  /r:System.Web.Extensions.dll /out:Connecter_LabVIEW.exe Passerelle.cs.
+  La bibliothèque d'interopérabilité est intégrée à l'exécutable livré.

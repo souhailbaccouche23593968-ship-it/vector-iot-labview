@@ -1,0 +1,15 @@
+# Fichiers de session et de compilation
+Etat_LabVIEW.txt
+*.lvproj.aliases
+*.lvproj.lvlps
+*.aliases
+*.lvlps
+*.lck
+*.log
+*.pdb
+NI_LV.dll
+bin/
+obj/
+node_modules/
+.DS_Store
+Thumbs.db

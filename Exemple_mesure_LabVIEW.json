@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "source": "LabVIEW",
+  "version": "15.0f2",
+  "running": true,
+  "seq": 145,
+  "values": {
+    "stateCode": 3,
+    "speed": 109.4015000015962,
+    "rpm": 4589.150401121644,
+    "fuel": 74.91971199999982,
+    "temp": 0,
+    "coolant": 0,
+    "distance": 300250.31620762486,
+    "gear": 5,
+    "time0100": 11.959999999999834,
+    "inputs": {
+      "tempSensor": 0,
+      "direction": 0,
+      "seatbelt": false,
+      "doorClosed": false,
+      "abs": false,
+      "brakeSwitch": false
+    },
+    "warnings": {
+      "temp": false,
+      "speed": false,
+      "door": true,
+      "seatbelt": true,
+      "brakeLight": false,
+      "left": false,
+      "right": false,
+      "fuel": false,
+      "abs": true
+    }
+  }
+}
